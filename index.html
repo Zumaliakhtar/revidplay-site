@@ -37,14 +37,19 @@ nav a:hover{color:var(--ink)}
 .btn-nav{padding:10px 20px;font-size:15px}
 
 /* Hero */
-.hero{padding:88px 0 96px}
+.hero{padding:64px 0 80px}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:24px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--green-dark);text-transform:uppercase;background:#e9f7ee;border:1px solid #cdeeda;padding:7px 14px;border-radius:999px;margin-bottom:28px}
 h1{font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-.035em;margin-bottom:24px}
 h1 .dim{color:var(--faint)}
 .lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:48ch;margin-bottom:36px}
 .hero-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .hero-note{font-size:15px;color:var(--muted)}
+.proof-row{display:flex;gap:0;margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
+.proof-row div{padding-right:36px;margin-right:36px;border-right:1px solid var(--line)}
+.proof-row div:last-child{border-right:0;padding-right:0;margin-right:0}
+.proof-row b{font-size:28px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.proof-row span{font-size:14px;color:var(--muted)}
 
 /* Schedule panel */
 .panel{background:var(--dark);color:#fff;border-radius:var(--radius);padding:36px}
@@ -123,8 +128,10 @@ footer a{color:var(--green);font-weight:600;text-decoration:none}
 @media(max-width:900px){
   .container{padding:0 24px}
   nav a:not(.btn){display:none}
-  .hero{padding:56px 0 64px}
+  .hero{padding:40px 0 56px}
   .hero-grid{grid-template-columns:1fr;gap:48px}
+  .proof-row div{padding-right:20px;margin-right:20px}
+  .proof-row b{font-size:24px}
   h1{font-size:40px}
   .lead{font-size:18px}
   .hero-cta .btn{width:100%}
@@ -162,12 +169,17 @@ footer a{color:var(--green);font-weight:600;text-decoration:none}
   <div class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">For YouTubers with a back catalog</div>
+        <div class="eyebrow">For YouTubers with old videos</div>
         <h1>You have the videos. <span class="dim">None of them are on Spotify.</span></h1>
         <p class="lead">We launch your catalog on Spotify and publish two episodes every day, morning and evening. You record nothing new and manage nothing.</p>
         <div class="hero-cta">
           <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
           <span class="hero-note">You stay the owner. No password. No calls.</span>
+        </div>
+        <div class="proof-row">
+          <div><b>20</b><span>episodes at launch</span></div>
+          <div><b>2/day</b><span>morning + evening</span></div>
+          <div><b>0</b><span>new videos needed</span></div>
         </div>
       </div>
       <div class="panel" aria-label="Example publishing schedule">
