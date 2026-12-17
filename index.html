@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#f7f3ea">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <meta property="og:title" content="Revidplay — Your videos on Spotify, two a day">
 <meta property="og:description" content="We launch your back catalog on Spotify and keep two episodes publishing every day.">
 <meta property="og:type" content="website">
@@ -15,12 +18,12 @@
 :root{--paper:#f7f3ea;--paper2:#efe9db;--ink:#191510;--muted:#5c5546;--line:#d8d0bf;--green:#128a3e;--green-bright:#35c759;--dark:#191510}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-.serif{font-family:Georgia,'Times New Roman',serif}
+.serif{font-family:'Inter Tight',Inter,sans-serif}
 header{position:sticky;top:0;z-index:30;background:rgba(247,243,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:20px}
-.brand{font-family:Georgia,serif;font-size:21px;letter-spacing:3px;color:var(--ink);text-decoration:none}
+.brand{font-family:'Inter Tight',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
 nav{display:flex;gap:30px;align-items:center;font-size:12px;letter-spacing:2px}
 nav a{color:var(--muted);text-decoration:none;font-weight:700}
 nav a:hover{color:var(--ink)}
@@ -30,49 +33,49 @@ nav a:hover{color:var(--ink)}
 .hero{padding:56px 0 0;position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .hero-copy{min-width:0}
 .kicker{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,62px);line-height:1.05;letter-spacing:-1.2px;margin:22px 0 22px;max-width:14ch}
-h1 i{color:var(--muted)}
+h1{font-family:'Inter Tight',Inter,sans-serif;font-weight:750;font-size:clamp(40px,4.6vw,62px);line-height:1.05;letter-spacing:-1.2px;margin:22px 0 22px;max-width:14ch}
+h1 i{color:var(--muted);font-style:normal}
 .lead{font-size:19px;color:var(--muted);max-width:54ch;margin:0 0 34px}
 .cta-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .trust{font-size:14px;color:var(--muted)}
 .schedule{margin-top:0;background:var(--dark);color:#f7f3ea;border-radius:6px;padding:34px 38px 28px;position:relative;z-index:2;box-shadow:0 34px 70px rgba(25,21,16,.28);transform:translateY(36px)}
 .schedule-top{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .schedule .label{font-size:11px;letter-spacing:3px;color:#9a917c;font-weight:700}
-.schedule .now{font-family:Georgia,serif;font-size:clamp(22px,3vw,30px);margin-top:10px}
+.schedule .now{font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(22px,3vw,30px);margin-top:10px}
 .play{flex:none;width:66px;height:66px;border:1px solid #4a4436;border-radius:50%;display:grid;place-items:center;color:var(--green-bright);font-size:22px;padding-left:4px}
 .wave{display:flex;align-items:flex-end;gap:3px;height:46px;margin:30px 0 16px}
 .wave i{flex:1;background:#4a4436;min-height:4px}
 .wave i.on{background:var(--green-bright)}
-.schedule-rows{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;letter-spacing:1px;color:#9a917c;border-top:1px solid #3a352b;padding-top:16px}
+.schedule-rows{font-family:'IBM Plex Mono',monospace;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;letter-spacing:1px;color:#9a917c;border-top:1px solid #3a352b;padding-top:16px}
 .schedule-rows b{color:#f7f3ea;font-weight:700}
 .status{color:var(--green-bright);font-weight:700}
 section{padding:96px 0 72px;border-top:1px solid var(--line)}
 section.first{padding-top:110px;border-top:0}
-h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,4.4vw,48px);line-height:1.12;letter-spacing:-1px;margin:0 0 18px;max-width:20ch}
+h2{font-family:'Inter Tight',Inter,sans-serif;font-weight:700;font-size:clamp(32px,4.4vw,48px);line-height:1.12;letter-spacing:-1px;margin:0 0 18px;max-width:20ch}
 .sub{color:var(--muted);font-size:18px;max-width:58ch;margin:0 0 44px}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .field{margin-bottom:30px}
 .field label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:12px}
-.field output{font-family:Georgia,serif;font-size:22px}
+.field output{font-family:'IBM Plex Mono',monospace;font-size:22px}
 input[type=range]{width:100%;accent-color:var(--green);height:28px;cursor:pointer}
 .calc-result{border-left:2px solid var(--ink);padding-left:36px}
-.calc-result .big{font-family:Georgia,serif;font-size:clamp(44px,5vw,64px);line-height:1.05;letter-spacing:-1px}
+.calc-result .big{font-family:'Inter Tight',Inter,sans-serif;font-weight:750;font-size:clamp(44px,5vw,64px);line-height:1.05;letter-spacing:-1px}
 .calc-result p{color:var(--muted);font-size:17px}
 .calc-result .btn{margin-top:14px}
 .rows{border-top:1px solid var(--ink)}
 .row{display:grid;grid-template-columns:70px 1fr 1.4fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.row .no{font-family:Georgia,serif;color:var(--muted);font-size:18px}
-.row h3{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0;letter-spacing:-.5px}
+.row .no{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:18px}
+.row h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:650;font-size:26px;margin:0;letter-spacing:-.5px}
 .row p{margin:0;color:var(--muted);font-size:16px}
 .price-table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
 .price-table th,.price-table td{text-align:left;padding:24px 16px 24px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
-.price-table th{font-family:Georgia,serif;font-weight:400;font-size:26px}
-.price-table .amount{font-family:Georgia,serif;font-size:34px;white-space:nowrap}
+.price-table th{font-family:'Inter Tight',Inter,sans-serif;font-weight:650;font-size:26px}
+.price-table .amount{font-family:'Inter Tight',Inter,sans-serif;font-size:34px;white-space:nowrap}
 .price-table td{color:var(--muted)}
 .price-table ul{margin:0;padding-left:18px}
 details{border-top:1px solid var(--line);padding:22px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-family:Georgia,serif;font-size:21px;list-style:none}
+summary{cursor:pointer;font-family:'Inter Tight',Inter,sans-serif;font-weight:650;font-size:21px;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;color:var(--muted)}
 details[open] summary::after{content:"–"}
@@ -93,7 +96,7 @@ h1{font-size:40px}
 .cta-row{gap:14px}
 .cta-row .btn{width:100%}
 .schedule{transform:translateY(28px);margin-top:28px}
-.schedule-rows{flex-direction:column;gap:8px}
+.schedule-rows{font-family:'IBM Plex Mono',monospace;flex-direction:column;gap:8px}
 section{padding:64px 0 52px}
 section.first{padding-top:84px}
 .final{padding:72px 0}
