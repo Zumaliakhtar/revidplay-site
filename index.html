@@ -162,6 +162,13 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
   .final .btn{width:100%}
 }
 .hero-grid{display:block;max-width:880px;margin:0 auto}
+.sticky-bar{display:none}
+@media(max-width:900px){
+  .sticky-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#191919;border-radius:999px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+  .sticky-bar a{flex:1;text-align:center;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 8px;border-radius:999px}
+  .sticky-bar .sticky-mail{background:var(--green);color:#0a1606}
+  footer{padding-bottom:96px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -172,7 +179,8 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
     <nav aria-label="Page">
       <a href="#calculator">Your catalog</a>
       <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#pricing">Pricing — $299</a>
+      <a href="mailto:jawad@revidplay.studio">jawad@revidplay.studio</a>
       <a class="btn btn-nav" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Free audit</a>
     </nav>
   </div>
@@ -187,7 +195,7 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
         <p class="lead">We launch your catalog on Spotify and publish two episodes every day, morning and evening. You record nothing new and manage nothing.</p>
         <div class="hero-cta">
           <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
-          <span class="hero-note">You stay the owner. No password. No calls.</span>
+          <a href="#pricing" style="font-weight:600;text-decoration:underline;text-underline-offset:4px">See pricing: $299 launch</a>
         </div>
         <div class="proof-row">
           <div><b>20</b><span>episodes at launch</span></div>
@@ -251,14 +259,14 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
   <section id="pricing">
     <div class="container">
       <div class="section-head">
-        <h2>What it costs.</h2>
-        <p>Start with the launch. Add management only if you want the chain handled month after month.</p>
+        <h2>Simple pricing.</h2>
+        <p>One price to launch. One optional price if you want us to keep managing it. Nothing hidden.</p>
       </div>
       <div class="pricing">
         <div class="price-card featured">
-          <div class="price-name">Show Launch</div>
+          <div class="price-name">1 · Launch your show</div>
           <div class="price-amount">$299</div>
-          <p class="price-desc">One-time. 50% to start, 50% at handover.</p>
+          <p class="price-desc"><b>Pay once.</b> Half to start, half when your show is live.</p>
           <ul>
             <li>Cover, description and category setup</li>
             <li>First 20 episodes scheduled</li>
@@ -266,9 +274,9 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
           </ul>
         </div>
         <div class="price-card">
-          <div class="price-name">Management</div>
+          <div class="price-name">2 · We manage it for you</div>
           <div class="price-amount">$249<span>/month</span></div>
-          <p class="price-desc">Optional, after launch. Cancel anytime.</p>
+          <p class="price-desc"><b>Optional.</b> Only if you want us to keep uploading every month. Cancel anytime.</p>
           <ul>
             <li>New episodes handled for you</li>
             <li>Schedule kept unbroken</li>
@@ -296,7 +304,12 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
       <h2>Your old videos are finished on YouTube. They are not finished.</h2>
       <p>Send your channel link. We reply with a short audit: how many episodes you have, how long the chain runs, and what we would launch first.</p>
       <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
-      <p class="honest">Spotify income is never guaranteed. The Partner Program needs 2,000 consumed hours and 1,000 audience in 30 days. We build the catalog and the chain that gives you a real chance to get there.</p>
+      <div style="margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;max-width:560px;margin-left:auto;margin-right:auto">
+      <div style="font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:10px">Email us directly</div>
+      <a href="mailto:jawad@revidplay.studio" style="font-size:24px;font-weight:800;letter-spacing:-.02em;text-decoration:none">jawad@revidplay.studio</a>
+      <div style="margin-top:16px"><button id="copy-mail" type="button" style="font:inherit;font-weight:600;background:#f0f0ee;border:1px solid var(--line);border-radius:999px;padding:9px 20px;cursor:pointer">Copy email</button></div>
+    </div>
+    <p class="honest">Spotify income is never guaranteed. The Partner Program needs 2,000 consumed hours and 1,000 audience in 30 days. We build the catalog and the chain that gives you a real chance to get there.</p>
     </div>
   </div>
 </main>
@@ -343,6 +356,16 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
   minutes.addEventListener('input',function(){paint(minutes);update();});
   paint(videos);paint(minutes);update();
 })();
+</script>
+<div class="sticky-bar">
+  <a href="#pricing">Pricing $299</a>
+  <a class="sticky-mail" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Email: free audit</a>
+</div>
+<script>
+document.getElementById('copy-mail').addEventListener('click',function(){
+  var b=this;
+  navigator.clipboard.writeText('jawad@revidplay.studio').then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy email';},2000);});
+});
 </script>
 </body>
 </html>
