@@ -429,7 +429,7 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
   <a class="sticky-mail" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Email: free audit</a>
 </div>
 <script>
-
+document.addEventListener('DOMContentLoaded',function(){
 var modal=document.getElementById('audit-modal');
 function openAudit(e){if(e)e.preventDefault();modal.classList.add('open');document.getElementById('f-name').focus();}
 function closeAudit(){modal.classList.remove('open');}
@@ -456,6 +456,7 @@ document.querySelectorAll('.price-card').forEach(function(card){
 document.getElementById('copy-mail').addEventListener('click',function(){
   var b=this;
   navigator.clipboard.writeText('jawad@revidplay.studio').then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy email';},2000);});
+});
 });
 </script>
 
