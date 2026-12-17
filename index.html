@@ -443,7 +443,11 @@ document.getElementById('audit-form').addEventListener('submit',function(e){
   e.preventDefault();
   function v(id){return document.getElementById(id).value.trim();}
   var body='Name: '+v('f-name')+'\nContact email: '+v('f-email')+'\nYouTube channel: '+v('f-channel')+'\nSubscribers: '+v('f-subs')+'\nLong videos: '+v('f-videos')+'\nAverage length: '+v('f-length')+'\nCountry: '+v('f-country')+'\nNote: '+v('f-note');
-  window.location.href='mailto:jawad@revidplay.studio?subject='+encodeURIComponent('Free audit request: '+v('f-channel'))+'&body='+encodeURIComponent(body);
+  var btn=document.querySelector('#audit-form button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
+  fetch('https://formsubmit.co/ajax/jawad@revidplay.studio',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('f-name'),email:v('f-email'),channel:v('f-channel'),subscribers:v('f-subs'),long_videos:v('f-videos'),average_length:v('f-length'),country:v('f-country'),note:v('f-note'),_subject:'Free audit request: '+v('f-channel')})})
+  .then(function(r){return r.json();})
+  .then(function(){document.querySelector('.modal-box').innerHTML='<button class="modal-close" onclick="document.getElementById(\'audit-modal\').classList.remove(\'open\')" aria-label="Close">×</button><h3>Request received.</h3><p class="sub">Thank you. We will email your free audit to '+v('f-email')+'. No calls.</p>';})
+  .catch(function(){btn.disabled=false;btn.textContent='Try again';alert('Sending failed. Please email jawad@revidplay.studio directly.');});
 });
 
 document.querySelectorAll('.price-card').forEach(function(card){
@@ -479,7 +483,7 @@ document.getElementById('copy-mail').addEventListener('click',function(){
       </div>
       <div class="field"><label for="f-note">Anything we should know?</label><textarea id="f-note" rows="3" placeholder="Optional"></textarea></div>
       <button class="btn" type="submit" style="width:100%">Send my free audit request</button>
-      <p class="hint" style="margin-top:14px;text-align:center">This opens your email app with everything filled in. Just press send.</p>
+      <p class="hint" style="margin-top:14px;text-align:center">We reply to your email with your audit. No calls, no spam.</p>
     </form>
   </div>
 </div>
