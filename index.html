@@ -198,6 +198,20 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
 .price-detail h4{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
 .price-detail p{font-size:16px;color:var(--ink);margin-bottom:14px}
 .price-detail p:last-child{margin-bottom:0}
+
+.modal{position:fixed;inset:0;background:rgba(20,20,20,.55);display:none;align-items:flex-end;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:32px}
+.modal-box h3{font-size:28px;letter-spacing:-.02em;margin-bottom:8px}
+.modal-box .sub{color:var(--muted);margin-bottom:24px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green);border-color:transparent}
+.field .hint{font-size:13px;color:var(--muted);margin-top:6px}
+.modal-close{float:right;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:18px;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.modal-box{padding:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -415,6 +429,23 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
   <a class="sticky-mail" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Email: free audit</a>
 </div>
 <script>
+
+var modal=document.getElementById('audit-modal');
+function openAudit(e){if(e)e.preventDefault();modal.classList.add('open');document.getElementById('f-name').focus();}
+function closeAudit(){modal.classList.remove('open');}
+document.querySelectorAll('a[href^="mailto:jawad@revidplay.studio"]').forEach(function(a){
+  if(a.textContent.trim().toLowerCase().indexOf('audit')>-1||a.classList.contains('btn')||a.classList.contains('sticky-mail'))a.addEventListener('click',openAudit);
+});
+document.getElementById('audit-close').addEventListener('click',closeAudit);
+modal.addEventListener('click',function(e){if(e.target===modal)closeAudit();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAudit();});
+document.getElementById('audit-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  function v(id){return document.getElementById(id).value.trim();}
+  var body='Name: '+v('f-name')+'\nContact email: '+v('f-email')+'\nYouTube channel: '+v('f-channel')+'\nSubscribers: '+v('f-subs')+'\nLong videos: '+v('f-videos')+'\nAverage length: '+v('f-length')+'\nCountry: '+v('f-country')+'\nNote: '+v('f-note');
+  window.location.href='mailto:jawad@revidplay.studio?subject='+encodeURIComponent('Free audit request: '+v('f-channel'))+'&body='+encodeURIComponent(body);
+});
+
 document.querySelectorAll('.price-card').forEach(function(card){
   card.addEventListener('click',function(){
     var open=card.classList.toggle('open');
@@ -427,5 +458,29 @@ document.getElementById('copy-mail').addEventListener('click',function(){
   navigator.clipboard.writeText('jawad@revidplay.studio').then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy email';},2000);});
 });
 </script>
+
+<div class="modal" id="audit-modal" role="dialog" aria-modal="true" aria-labelledby="audit-title">
+  <div class="modal-box">
+    <button class="modal-close" id="audit-close" aria-label="Close">×</button>
+    <h3 id="audit-title">Get my free audit</h3>
+    <p class="sub">Tell us about your channel. We reply by email with your own numbers. No calls.</p>
+    <form id="audit-form">
+      <div class="field"><label for="f-name">Your name *</label><input id="f-name" required autocomplete="name" placeholder="Your name"></div>
+      <div class="field"><label for="f-email">Contact email *</label><input id="f-email" type="email" required autocomplete="email" placeholder="you@example.com"><div class="hint">We send your audit here.</div></div>
+      <div class="field"><label for="f-channel">YouTube channel link *</label><input id="f-channel" type="url" required placeholder="https://youtube.com/@yourchannel"></div>
+      <div class="form-grid">
+        <div class="field"><label for="f-subs">Subscribers</label><input id="f-subs" placeholder="e.g. 85,000"></div>
+        <div class="field"><label for="f-videos">Long videos on channel</label><input id="f-videos" type="number" min="0" placeholder="e.g. 200"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="f-length">Average video length</label><select id="f-length"><option value="">Select</option><option>10–20 minutes</option><option>20–40 minutes</option><option>40–60 minutes</option><option>Over 1 hour</option></select></div>
+        <div class="field"><label for="f-country">Your country</label><input id="f-country" placeholder="e.g. United States"></div>
+      </div>
+      <div class="field"><label for="f-note">Anything we should know?</label><textarea id="f-note" rows="3" placeholder="Optional"></textarea></div>
+      <button class="btn" type="submit" style="width:100%">Send my free audit request</button>
+      <p class="hint" style="margin-top:14px;text-align:center">This opens your email app with everything filled in. Just press send.</p>
+    </form>
+  </div>
+</div>
 </body>
 </html>
