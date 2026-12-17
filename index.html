@@ -439,17 +439,20 @@ document.querySelectorAll('a[href^="mailto:jawad@revidplay.studio"]').forEach(fu
 document.getElementById('audit-close').addEventListener('click',closeAudit);
 modal.addEventListener('click',function(e){if(e.target===modal)closeAudit();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAudit();});
-document.getElementById('audit-form').addEventListener('submit',function(e){
-  e.preventDefault();
-  function v(id){return document.getElementById(id).value.trim();}
-  var body='Name: '+v('f-name')+'\nContact email: '+v('f-email')+'\nYouTube channel: '+v('f-channel')+'\nSubscribers: '+v('f-subs')+'\nLong videos: '+v('f-videos')+'\nAverage length: '+v('f-length')+'\nCountry: '+v('f-country')+'\nNote: '+v('f-note');
-  var btn=document.querySelector('#audit-form button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
-  fetch('https://formsubmit.co/ajax/jawad@revidplay.studio',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('f-name'),email:v('f-email'),channel:v('f-channel'),subscribers:v('f-subs'),long_videos:v('f-videos'),average_length:v('f-length'),country:v('f-country'),note:v('f-note'),_subject:'Free audit request: '+v('f-channel')})})
-  .then(function(r){return r.json();})
-  .then(function(){document.querySelector('.modal-box').innerHTML='<button class="modal-close" onclick="document.getElementById(\'audit-modal\').classList.remove(\'open\')" aria-label="Close">×</button><h3>Request received.</h3><p class="sub">Thank you. We will email your free audit to '+v('f-email')+'. No calls.</p>';})
-  .catch(function(){btn.disabled=false;btn.textContent='Try again';alert('Sending failed. Please email jawad@revidplay.studio directly.');});
+var auditSent=false;
+document.querySelector('iframe[name="audit-frame"]').addEventListener('load',function(){
+  if(!auditSent)return;
+  document.querySelector('.modal-box').innerHTML='<button class="modal-close" onclick="document.getElementById(\'audit-modal\').classList.remove(\'open\')" aria-label="Close">×</button><h3>Request received.</h3><p class="sub">Thank you. We will email your free audit soon. No calls.</p>';
 });
-
+document.getElementById('audit-form').addEventListener('submit',function(){
+  auditSent=true;
+  var btn=document.querySelector('#audit-form button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
+  setTimeout(function(){
+    if(document.querySelector('.modal-box h3')&&document.querySelector('.modal-box h3').textContent.indexOf('received')===-1){
+      document.querySelector('.modal-box').innerHTML='<button class="modal-close" onclick="document.getElementById(\'audit-modal\').classList.remove(\'open\')" aria-label="Close">×</button><h3>Request received.</h3><p class="sub">Thank you. We will email your free audit soon. No calls.</p>';
+    }
+  },6000);
+});
 document.querySelectorAll('.price-card').forEach(function(card){
   card.addEventListener('click',function(){
     var open=card.classList.toggle('open');
@@ -469,22 +472,22 @@ document.getElementById('copy-mail').addEventListener('click',function(){
     <button class="modal-close" id="audit-close" aria-label="Close">×</button>
     <h3 id="audit-title">Get my free audit</h3>
     <p class="sub">Tell us about your channel. We reply by email with your own numbers. No calls.</p>
-    <form id="audit-form">
-      <div class="field"><label for="f-name">Your name *</label><input id="f-name" required autocomplete="name" placeholder="Your name"></div>
-      <div class="field"><label for="f-email">Contact email *</label><input id="f-email" type="email" required autocomplete="email" placeholder="you@example.com"><div class="hint">We send your audit here.</div></div>
-      <div class="field"><label for="f-channel">YouTube channel link *</label><input id="f-channel" type="url" required placeholder="https://youtube.com/@yourchannel"></div>
+    <form id="audit-form" action="https://formsubmit.co/jawad@revidplay.studio" method="POST" target="audit-frame"><input type="hidden" name="_subject" value="Free audit request"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+      <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name" placeholder="Your name"></div>
+      <div class="field"><label for="f-email">Contact email *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><div class="hint">We send your audit here.</div></div>
+      <div class="field"><label for="f-channel">YouTube channel link *</label><input id="f-channel" name="channel" type="url" required placeholder="https://youtube.com/@yourchannel"></div>
       <div class="form-grid">
-        <div class="field"><label for="f-subs">Subscribers</label><input id="f-subs" placeholder="e.g. 85,000"></div>
-        <div class="field"><label for="f-videos">Long videos on channel</label><input id="f-videos" type="number" min="0" placeholder="e.g. 200"></div>
+        <div class="field"><label for="f-subs">Subscribers</label><input id="f-subs" name="subscribers" placeholder="e.g. 85,000"></div>
+        <div class="field"><label for="f-videos">Long videos on channel</label><input id="f-videos" name="long_videos" type="number" min="0" placeholder="e.g. 200"></div>
       </div>
       <div class="form-grid">
-        <div class="field"><label for="f-length">Average video length</label><select id="f-length"><option value="">Select</option><option>10–20 minutes</option><option>20–40 minutes</option><option>40–60 minutes</option><option>Over 1 hour</option></select></div>
-        <div class="field"><label for="f-country">Your country</label><input id="f-country" placeholder="e.g. United States"></div>
+        <div class="field"><label for="f-length">Average video length</label><select id="f-length" name="average_length"><option value="">Select</option><option>10–20 minutes</option><option>20–40 minutes</option><option>40–60 minutes</option><option>Over 1 hour</option></select></div>
+        <div class="field"><label for="f-country">Your country</label><input id="f-country" name="country" placeholder="e.g. United States"></div>
       </div>
-      <div class="field"><label for="f-note">Anything we should know?</label><textarea id="f-note" rows="3" placeholder="Optional"></textarea></div>
+      <div class="field"><label for="f-note">Anything we should know?</label><textarea id="f-note" name="note" rows="3" placeholder="Optional"></textarea></div>
       <button class="btn" type="submit" style="width:100%">Send my free audit request</button>
       <p class="hint" style="margin-top:14px;text-align:center">We reply to your email with your audit. No calls, no spam.</p>
-    </form>
+    </form><iframe name="audit-frame" style="display:none"></iframe>
   </div>
 </div>
 </body>
