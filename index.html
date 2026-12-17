@@ -5,240 +5,286 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revidplay — Your videos on Spotify, two a day</title>
 <meta name="description" content="You have the videos. None of them are on Spotify. We launch your back catalog and publish two episodes a day. You do nothing.">
-<meta name="theme-color" content="#f7f3ea">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<meta property="og:title" content="Revidplay — Your videos on Spotify, two a day">
-<meta property="og:description" content="We launch your back catalog on Spotify and keep two episodes publishing every day.">
-<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f3ea;--paper2:#efe9db;--ink:#191510;--muted:#5c5546;--line:#d8d0bf;--green:#128a3e;--green-bright:#35c759;--dark:#191510}
-*{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --ink:#111111; --muted:#5f6368; --faint:#9aa0a6;
+  --line:#e8eaed; --panel:#f8f9fa; --dark:#111111;
+  --green:#1a9e4b; --green-dark:#137a39;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-.serif{font-family:'Inter Tight',Inter,sans-serif}
-header{position:sticky;top:0;z-index:30;background:rgba(247,243,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:20px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-family:'Inter Tight',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
-.logo{display:grid;place-items:center;width:34px;height:34px;background:var(--ink);color:#fff;border-radius:9px;font-size:13px;padding-left:2px;flex:none}
-nav{display:flex;gap:30px;align-items:center;font-size:12px;letter-spacing:2px}
-nav a{color:var(--muted);text-decoration:none;font-weight:700}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:1200px;margin:0 auto;padding:0 40px}
+a{color:inherit}
+
+/* Header */
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);z-index:20}
+.header-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.logo{width:32px;height:32px;background:var(--ink);color:#fff;border-radius:8px;display:grid;place-items:center;font-size:12px;padding-left:2px;flex:none}
+nav{display:flex;align-items:center;gap:36px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:16px 30px;border-radius:999px;box-shadow:0 14px 34px rgba(18,138,62,.28);transition:transform .15s ease,box-shadow .15s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(18,138,62,.34)}
-.btn.small{padding:11px 20px;font-size:12px;letter-spacing:1px}
-.hero{padding:56px 0 0;position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero-copy{min-width:0}
-.kicker{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700}
-h1{font-family:'Inter Tight',Inter,sans-serif;font-weight:750;font-size:clamp(40px,4.6vw,62px);line-height:1.05;letter-spacing:-1.2px;margin:22px 0 22px;max-width:14ch}
-h1 i{color:var(--muted);font-style:normal}
-.lead{font-size:19px;color:var(--muted);max-width:54ch;margin:0 0 34px}
-.cta-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.trust{font-size:14px;color:var(--muted)}
-.schedule{margin-top:0;background:var(--dark);color:#f7f3ea;border-radius:6px;padding:34px 38px 28px;position:relative;z-index:2;box-shadow:0 34px 70px rgba(25,21,16,.28);transform:translateY(36px)}
-.schedule-top{display:flex;justify-content:space-between;align-items:center;gap:24px}
-.schedule .label{font-size:11px;letter-spacing:3px;color:#9a917c;font-weight:700}
-.schedule .now{font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(22px,3vw,30px);margin-top:10px}
-.play{flex:none;width:66px;height:66px;border:1px solid #4a4436;border-radius:50%;display:grid;place-items:center;color:var(--green-bright);font-size:22px;padding-left:4px}
-.wave{display:flex;align-items:flex-end;gap:3px;height:46px;margin:30px 0 16px}
-.wave i{flex:1;background:#4a4436;min-height:4px}
-.wave i.on{background:var(--green-bright)}
-.schedule-rows{font-family:'IBM Plex Mono',monospace;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;letter-spacing:1px;color:#9a917c;border-top:1px solid #3a352b;padding-top:16px}
-.schedule-rows b{color:#f7f3ea;font-weight:700}
-.status{color:var(--green-bright);font-weight:700}
-section{padding:96px 0 72px;border-top:1px solid var(--line)}
-section.first{padding-top:110px;border-top:0}
-h2{font-family:'Inter Tight',Inter,sans-serif;font-weight:700;font-size:clamp(32px,4.4vw,48px);line-height:1.12;letter-spacing:-1px;margin:0 0 18px;max-width:20ch}
-.sub{color:var(--muted);font-size:18px;max-width:58ch;margin:0 0 44px}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.field{margin-bottom:30px}
-.field label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:12px}
-.field output{font-family:'IBM Plex Mono',monospace;font-size:22px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:var(--line);outline:none;cursor:pointer;margin:14px 0}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 4px 14px rgba(25,21,16,.25);cursor:grab}
-input[type=range]::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.08)}
-input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 4px 14px rgba(25,21,16,.25);cursor:grab}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 28px;border-radius:10px;transition:background .15s ease}
+.btn:hover{background:var(--green-dark)}
+.btn-nav{padding:10px 20px;font-size:15px}
+
+/* Hero */
+.hero{padding:88px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:24px}
+h1{font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-.035em;margin-bottom:24px}
+h1 .dim{color:var(--faint)}
+.lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:48ch;margin-bottom:36px}
+.hero-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hero-note{font-size:15px;color:var(--muted)}
+
+/* Schedule panel */
+.panel{background:var(--dark);color:#fff;border-radius:var(--radius);padding:36px}
+.panel-label{font-size:12px;font-weight:700;letter-spacing:.14em;color:#8a8f98;text-transform:uppercase;margin-bottom:12px}
+.panel-title{font-size:26px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.play{width:52px;height:52px;flex:none;border:1px solid #333;border-radius:50%;display:grid;place-items:center;color:#2ecc71;font-size:16px;padding-left:3px}
+.wave{display:flex;align-items:flex-end;gap:3px;height:44px;margin:32px 0 24px}
+.wave i{flex:1;background:#2c2c2c;min-height:4px;border-radius:2px 2px 0 0}
+.wave i.on{background:#2ecc71}
+.panel-rows{border-top:1px solid #2c2c2c}
+.panel-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #2c2c2c;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#b9bec7}
+.panel-row:last-child{border-bottom:0;padding-bottom:0}
+.panel-row b{color:#fff;font-weight:500}
+.panel-row .pub{color:#2ecc71}
+
+/* Sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.section-head{max-width:640px;margin-bottom:56px}
+h2{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.section-head p{font-size:18px;color:var(--muted)}
+
+/* Calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.field{margin-bottom:40px}
+.field:last-child{margin-bottom:0}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.field-head label{font-size:16px;font-weight:600}
+.field-head output{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:var(--line);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:grab}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:grab}
 input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:var(--line)}
 input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--green)}
-.calc-result{border-left:2px solid var(--ink);padding-left:36px}
-.calc-result .big{font-family:'Inter Tight',Inter,sans-serif;font-weight:750;font-size:clamp(44px,5vw,64px);line-height:1.05;letter-spacing:-1px}
-.calc-result p{color:var(--muted);font-size:17px}
-.calc-result .btn{margin-top:14px}
-.rows{border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:70px 1fr 1.4fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.row .no{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:18px}
-.row h3{font-family:'Inter Tight',Inter,sans-serif;font-weight:650;font-size:26px;margin:0;letter-spacing:-.5px}
-.row p{margin:0;color:var(--muted);font-size:16px}
-.price-table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
-.price-table th,.price-table td{text-align:left;padding:24px 16px 24px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
-.price-table th{font-family:'Inter Tight',Inter,sans-serif;font-weight:650;font-size:26px}
-.price-table .amount{font-family:'Inter Tight',Inter,sans-serif;font-size:34px;white-space:nowrap}
-.price-table td{color:var(--muted)}
-.price-table ul{margin:0;padding-left:18px}
-details{border-top:1px solid var(--line);padding:22px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-family:'Inter Tight',Inter,sans-serif;font-weight:650;font-size:21px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.calc-result{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:40px}
+.calc-big{font-size:44px;line-height:1.12;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.calc-result p{font-size:17px;color:var(--muted);margin-bottom:28px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.step-no{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--green);font-weight:500;margin-bottom:20px}
+.step h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.step p{font-size:16px;color:var(--muted)}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.price-card{border:1px solid var(--line);border-radius:var(--radius);padding:40px}
+.price-card.featured{border-color:var(--ink)}
+.price-name{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.price-amount{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.price-amount span{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0}
+.price-desc{font-size:16px;color:var(--muted);margin-bottom:28px}
+.price-card ul{list-style:none}
+.price-card li{font-size:16px;padding:10px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+.price-card li::before{content:"✓";color:var(--green);font-weight:700}
+
+/* FAQ */
+.faq{max-width:800px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:19px;font-weight:600;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--ink);font-size:20px;font-weight:400;background:#fff}
+summary::after{content:"+";flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:400;color:var(--muted)}
 details[open] summary::after{content:"–";background:var(--ink);color:#fff;border-color:var(--ink)}
-details p{color:var(--muted);max-width:64ch;margin:12px 0 0}
-.final{padding:110px 0;text-align:left}
-.final h2{font-size:clamp(38px,5.4vw,62px);max-width:16ch}
-.final p{color:var(--muted);font-size:18px;max-width:54ch}
-.honest{font-size:14px!important;margin-top:34px}
-footer{border-top:1px solid var(--line);padding:34px 0 100px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:14px}
-.mobile-cta{display:none}
-@media(max-width:820px){
-.wrap{padding:0 20px}
-.brand{font-size:16px;letter-spacing:2px}
-.bar{padding-top:14px;padding-bottom:14px}
-.hero{grid-template-columns:1fr;gap:8px;padding-top:40px}
-h1{font-size:40px}
-.lead{font-size:17px}
-.cta-row{gap:14px}
-.cta-row .btn{width:100%}
-.schedule{transform:translateY(28px);margin-top:28px}
-.schedule-rows{font-family:'IBM Plex Mono',monospace;flex-direction:column;gap:8px}
-section{padding:64px 0 52px}
-section.first{padding-top:84px}
-.final{padding:72px 0}
-footer{padding-bottom:40px}
-nav a:not(.btn){display:none}
-.hero{padding-top:52px}
-.schedule{padding:26px 22px;transform:translateY(34px)}
-.calc{grid-template-columns:1fr;gap:36px}
-.calc-result{border-left:0;border-top:2px solid var(--ink);padding:30px 0 0}
-.row{grid-template-columns:44px 1fr}
-.row p{grid-column:2}
-.price-table th,.price-table td{display:block;padding:10px 0;border-bottom:0}
-.price-table tr{display:block;border-bottom:1px solid var(--line);padding:20px 0}
-.mobile-cta{display:none}
-.mobile-cta .btn{width:100%;padding:17px}
+details p{color:var(--muted);font-size:17px;max-width:64ch;padding-bottom:24px}
+
+/* Final */
+.final{padding:112px 0;text-align:center;border-top:1px solid var(--line)}
+.final h2{font-size:48px;max-width:18ch;margin:0 auto 20px}
+.final p{font-size:19px;color:var(--muted);max-width:54ch;margin:0 auto 36px}
+.honest{font-size:15px!important;margin-top:40px!important}
+
+footer{border-top:1px solid var(--line);padding:40px 0}
+.footer-in{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+footer a{color:var(--green);font-weight:600;text-decoration:none}
+
+@media(max-width:900px){
+  .container{padding:0 24px}
+  nav a:not(.btn){display:none}
+  .hero{padding:56px 0 64px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  h1{font-size:40px}
+  .lead{font-size:18px}
+  .hero-cta .btn{width:100%}
+  .panel{padding:28px 24px}
+  section{padding:64px 0}
+  h2{font-size:32px}
+  .section-head{margin-bottom:40px}
+  .calc{grid-template-columns:1fr;gap:48px}
+  .calc-result{padding:32px 24px}
+  .calc-big{font-size:36px}
+  .steps{grid-template-columns:1fr;gap:40px}
+  .pricing{grid-template-columns:1fr}
+  .price-card{padding:32px 24px}
+  .final{padding:80px 0}
+  .final h2{font-size:36px}
+  .final .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap bar">
+  <div class="container header-in">
     <a class="brand" href="#top"><span class="logo" aria-hidden="true">▶</span>Revidplay</a>
     <nav aria-label="Page">
-      <a href="#calculator">YOUR CATALOG</a>
-      <a href="#how">HOW IT WORKS</a>
-      <a href="#pricing">PRICING</a>
-      <a class="btn small" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">FREE AUDIT</a>
+      <a href="#calculator">Your catalog</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn btn-nav" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Free audit</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap" id="top">
+<main id="top">
   <div class="hero">
-    <div class="hero-copy"><div class="kicker">FOR YOUTUBERS WITH A BACK CATALOG</div>
-    <h1>You have the videos. <i>None of them are on Spotify.</i></h1>
-    <p class="lead">We launch your catalog on Spotify and publish two episodes every day, morning and evening. You record nothing new and manage nothing.</p>
-    <div class="cta-row">
-      <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
-      <span class="trust">You stay the owner. No password. No calls.</span>
-    </div></div>
-
-    <div class="schedule" aria-label="Example publishing schedule">
-      <div class="schedule-top">
-        <div>
-          <div class="label">NOW PUBLISHING</div>
-          <div class="now" id="now-episode">Episode 43 — Tuesday, 6:00 AM</div>
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">For YouTubers with a back catalog</div>
+        <h1>You have the videos. <span class="dim">None of them are on Spotify.</span></h1>
+        <p class="lead">We launch your catalog on Spotify and publish two episodes every day, morning and evening. You record nothing new and manage nothing.</p>
+        <div class="hero-cta">
+          <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
+          <span class="hero-note">You stay the owner. No password. No calls.</span>
         </div>
-        <div class="play" aria-hidden="true">▶</div>
       </div>
-      <div class="wave" id="wave" aria-hidden="true"></div>
-      <div class="schedule-rows">
-        <span><b>EP 41</b> · MON 06:00 · <span class="status">PUBLISHED</span></span>
-        <span><b>EP 42</b> · MON 18:00 · <span class="status">PUBLISHED</span></span>
-        <span><b>EP 44</b> · TUE 18:00 · SCHEDULED</span>
+      <div class="panel" aria-label="Example publishing schedule">
+        <div class="panel-label">Now publishing</div>
+        <div class="panel-title"><span>Episode 43 — Tuesday, 6:00 AM</span><span class="play" aria-hidden="true">▶</span></div>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="panel-rows">
+          <div class="panel-row"><span><b>EP 41</b> · Mon 06:00</span><span class="pub">PUBLISHED</span></div>
+          <div class="panel-row"><span><b>EP 42</b> · Mon 18:00</span><span class="pub">PUBLISHED</span></div>
+          <div class="panel-row"><span><b>EP 44</b> · Tue 18:00</span><span>SCHEDULED</span></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <section class="first" id="calculator">
-    <h2>First, see what your catalog is worth in time.</h2>
-    <p class="sub">Move the two sliders. This is your own arithmetic, not a promise: how many hours you already made, and how long they can publish on Spotify.</p>
-    <div class="calc">
-      <div>
-        <div class="field">
-          <label for="videos">Long videos on your channel <output id="videos-out">200</output></label>
-          <input type="range" id="videos" min="20" max="600" step="10" value="200">
-        </div>
-        <div class="field">
-          <label for="minutes">Average length, minutes <output id="minutes-out">30</output></label>
-          <input type="range" id="minutes" min="10" max="120" step="5" value="30">
-        </div>
+  <section id="calculator">
+    <div class="container">
+      <div class="section-head">
+        <h2>See what your catalog is worth in time.</h2>
+        <p>Move the two sliders. This is your own arithmetic, not a promise: how many hours you already made, and how long they can publish on Spotify.</p>
       </div>
-      <div class="calc-result" aria-live="polite">
-        <div class="big" id="calc-big">100 days of episodes.</div>
-        <p id="calc-detail">200 videos is about 100 hours of listening. At two episodes a day, your catalog publishes for 100 days without you making a single new video.</p>
-        <a class="btn" id="calc-cta" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Audit my channel free</a>
+      <div class="calc">
+        <div>
+          <div class="field">
+            <div class="field-head"><label for="videos">Long videos on your channel</label><output id="videos-out">200</output></div>
+            <input type="range" id="videos" min="20" max="600" step="10" value="200">
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="minutes">Average length, minutes</label><output id="minutes-out">30</output></div>
+            <input type="range" id="minutes" min="10" max="120" step="5" value="30">
+          </div>
+        </div>
+        <div class="calc-result" aria-live="polite">
+          <div class="calc-big" id="calc-big">100 days of episodes.</div>
+          <p id="calc-detail">200 videos is about 100 hours of listening. At two episodes a day, your catalog publishes for 100 days without you making a single new video.</p>
+          <a class="btn" id="calc-cta" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Audit my channel free</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="how">
-    <h2>What we actually do.</h2>
-    <p class="sub">Not advice. Not a course. The uploading, ordering and scheduling itself, done for you.</p>
-    <div class="rows">
-      <div class="row"><span class="no">01</span><h3>We check the catalog</h3><p>We count the videos people can simply listen to, skip the ones that need eyes, and send you a short audit with your own numbers. Free.</p></div>
-      <div class="row"><span class="no">02</span><h3>We launch the show</h3><p>Cover, description, category and episode order. The first 20 episodes are scheduled before you pay the second half.</p></div>
-      <div class="row"><span class="no">03</span><h3>The chain runs</h3><p>Two episodes a day, 6:00 AM and 6:00 PM, kept unbroken. One clear report by email every month.</p></div>
+    <div class="container">
+      <div class="section-head">
+        <h2>What we actually do.</h2>
+        <p>Not advice. Not a course. The uploading, ordering and scheduling itself, done for you.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-no">01</div><h3>We check the catalog</h3><p>We count the videos people can simply listen to, skip the ones that need eyes, and send you a short audit with your own numbers. Free.</p></div>
+        <div class="step"><div class="step-no">02</div><h3>We launch the show</h3><p>Cover, description, category and episode order. The first 20 episodes are scheduled before you pay the second half.</p></div>
+        <div class="step"><div class="step-no">03</div><h3>The chain runs</h3><p>Two episodes a day, 6:00 AM and 6:00 PM, kept unbroken. One clear report by email every month.</p></div>
+      </div>
     </div>
   </section>
 
   <section id="pricing">
-    <h2>What it costs.</h2>
-    <p class="sub">Start with the launch. Add management only if you want the chain handled month after month.</p>
-    <table class="price-table">
-      <tr>
-        <th>Show Launch</th>
-        <td class="amount">$299</td>
-        <td>One-time. Cover and setup, first 20 episodes scheduled, daily chain started. 50% to start, 50% at handover.</td>
-      </tr>
-      <tr>
-        <th>Management</th>
-        <td class="amount">$249<span style="font-size:18px;color:var(--muted)">/month</span></td>
-        <td>New episodes handled, schedule kept unbroken, monthly report by email. Cancel anytime.</td>
-      </tr>
-    </table>
+    <div class="container">
+      <div class="section-head">
+        <h2>What it costs.</h2>
+        <p>Start with the launch. Add management only if you want the chain handled month after month.</p>
+      </div>
+      <div class="pricing">
+        <div class="price-card featured">
+          <div class="price-name">Show Launch</div>
+          <div class="price-amount">$299</div>
+          <p class="price-desc">One-time. 50% to start, 50% at handover.</p>
+          <ul>
+            <li>Cover, description and category setup</li>
+            <li>First 20 episodes scheduled</li>
+            <li>Daily chain started, 2 episodes a day</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-name">Management</div>
+          <div class="price-amount">$249<span>/month</span></div>
+          <p class="price-desc">Optional, after launch. Cancel anytime.</p>
+          <ul>
+            <li>New episodes handled for you</li>
+            <li>Schedule kept unbroken</li>
+            <li>Monthly report by email</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="faq">
-    <h2>Straight answers.</h2>
-    <details open><summary>Do you need my password?</summary><p>No. Ownership always stays with you, and we never ask for your password.</p></details>
-    <details><summary>Will this hurt my YouTube income?</summary><p>Spotify is a separate platform with its own audience. The same videos simply play again there, for people who listen in the car, at work, or before sleep.</p></details>
-    <details><summary>Do we need a call?</summary><p>No. The audit, the launch and the monthly report all happen by email.</p></details>
-    <details><summary>What if my videos need watching, not listening?</summary><p>Then the audit will say so, honestly, and cost you nothing. Story, history, true crime, lessons and commentary travel best.</p></details>
+    <div class="container">
+      <div class="section-head"><h2>Straight answers.</h2></div>
+      <div class="faq">
+        <details open><summary>Do you need my password?</summary><p>No. Ownership always stays with you, and we never ask for your password.</p></details>
+        <details><summary>Will this hurt my YouTube income?</summary><p>Spotify is a separate platform with its own audience. The same videos simply play again there, for people who listen in the car, at work, or before sleep.</p></details>
+        <details><summary>Do we need a call?</summary><p>No. The audit, the launch and the monthly report all happen by email.</p></details>
+        <details><summary>What if my videos need watching, not listening?</summary><p>Then the audit will say so, honestly, and cost you nothing. Story, history, true crime, lessons and commentary travel best.</p></details>
+      </div>
+    </div>
   </section>
 
   <div class="final">
-    <h2>Your old videos are finished on YouTube. They are not finished.</h2>
-    <p>Send your channel link. We reply with a short audit: how many episodes you have, how long the chain runs, and what we would launch first.</p>
-    <p style="margin-top:30px"><a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a></p>
-    <p class="honest">Spotify income is never guaranteed. The Partner Program needs 2,000 consumed hours and 1,000 audience in 30 days. We build the catalog and the chain that gives you a real chance to get there.</p>
+    <div class="container">
+      <h2>Your old videos are finished on YouTube. They are not finished.</h2>
+      <p>Send your channel link. We reply with a short audit: how many episodes you have, how long the chain runs, and what we would launch first.</p>
+      <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
+      <p class="honest">Spotify income is never guaranteed. The Partner Program needs 2,000 consumed hours and 1,000 audience in 30 days. We build the catalog and the chain that gives you a real chance to get there.</p>
+    </div>
   </div>
-
-  <footer>
-    <span class="brand" style="font-size:17px"><span class="logo" aria-hidden="true">▶</span>Revidplay</span>
-    <span>Done for you, by email. You stay the owner.</span>
-    <a href="mailto:jawad@revidplay.studio" style="color:var(--green);font-weight:700;text-decoration:none">jawad@revidplay.studio</a>
-  </footer>
 </main>
 
-<div class="mobile-cta">
-  <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
-</div>
+<footer>
+  <div class="container footer-in">
+    <a class="brand" href="#top" style="font-size:18px"><span class="logo" aria-hidden="true">▶</span>Revidplay</a>
+    <span>Done for you, by email. You stay the owner.</span>
+    <a href="mailto:jawad@revidplay.studio">jawad@revidplay.studio</a>
+  </div>
+</footer>
 
 <script>
-// Waveform: the one moving thing on the page. It shows publishing, nothing else.
 (function(){
   var wave=document.getElementById('wave');
   var heights=[35,60,45,85,55,100,70,40,65,30,55,80,45,60,35,50,75,42,68,38,58,90,48,62,34,52,78,44,66,36];
@@ -248,20 +294,18 @@ nav a:not(.btn){display:none}
     if(i<12)bar.className='on';
     wave.appendChild(bar);
   });
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var bars=wave.children, lit=12;
   setInterval(function(){
     if(lit<bars.length){bars[lit].className='on';lit++;}
     else{for(var i=12;i<bars.length;i++)bars[i].className='';lit=12;}
   },900);
 })();
-
-// Catalog calculator: the visitor's own numbers, no invented earnings.
 (function(){
   var videos=document.getElementById('videos'),minutes=document.getElementById('minutes');
   var vOut=document.getElementById('videos-out'),mOut=document.getElementById('minutes-out');
   var big=document.getElementById('calc-big'),detail=document.getElementById('calc-detail'),cta=document.getElementById('calc-cta');
+  function paint(el){var pct=(el.value-el.min)/(el.max-el.min)*100;el.style.background='linear-gradient(to right,var(--green) '+pct+'%,var(--line) '+pct+'%)';}
   function update(){
     var v=+videos.value,m=+minutes.value;
     var hours=Math.round(v*m/60),days=Math.round(v/2);
@@ -270,11 +314,9 @@ nav a:not(.btn){display:none}
     detail.textContent=v+' videos is about '+hours+' hours of listening. At two episodes a day, your catalog publishes for '+days+' days without you making a single new video.';
     cta.href='mailto:jawad@revidplay.studio?subject='+encodeURIComponent('Free Spotify audit')+'&body='+encodeURIComponent('Hi Jawad,\n\nPlease audit my channel: \n\nI have about '+v+' long videos, averaging '+m+' minutes.\n\nThanks');
   }
-  function paint(el){var pct=(el.value-el.min)/(el.max-el.min)*100;el.style.background='linear-gradient(to right,var(--green) '+pct+'%,var(--line) '+pct+'%)';}
-    paint(videos);paint(minutes);
-    videos.addEventListener('input',function(){paint(videos);update();});
-    minutes.addEventListener('input',function(){paint(minutes);update();});
-  update();
+  videos.addEventListener('input',function(){paint(videos);update();});
+  minutes.addEventListener('input',function(){paint(minutes);update();});
+  paint(videos);paint(minutes);update();
 })();
 </script>
 </body>
