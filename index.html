@@ -169,6 +169,25 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
   .sticky-bar .sticky-mail{background:var(--green);color:#0a1606}
   footer{padding-bottom:96px}
 }
+.proof-row{display:grid;grid-template-columns:1fr 1fr 1fr;max-width:640px;margin-left:auto;margin-right:auto;text-align:left}
+.proof-row div{padding:0 24px;margin:0;border-right:1px solid var(--line)}
+.proof-row div:first-child{padding-left:0}
+.proof-row div:last-child{border-right:0;padding-right:0}
+@media(max-width:900px){
+  .hero{padding:48px 0 0}
+  .eyebrow{margin-bottom:24px;font-size:12px}
+  h1{font-size:44px;line-height:1.06;margin-bottom:20px}
+  .lead{font-size:18px;line-height:1.6;max-width:34ch;margin-bottom:32px}
+  .hero-cta{gap:18px}
+  .proof-row{margin-top:40px;padding-top:24px}
+  .proof-row div{padding:0 16px}
+  .proof-row div:first-child{padding-left:0}
+  .proof-row b{font-size:26px}
+  .proof-row span{font-size:13px;line-height:1.45;display:block;margin-top:4px}
+  .hero-window{margin-top:48px}
+  .panel{padding:28px 24px 24px}
+  .panel-title{font-size:23px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
