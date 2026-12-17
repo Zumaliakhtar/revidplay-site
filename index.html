@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revidplay — Your videos on Spotify, two a day</title>
 <meta name="description" content="You have the videos. None of them are on Spotify. We launch your back catalog and publish two episodes a day. You do nothing.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#b6f09c">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +14,8 @@
 <style>
 :root{
   --bg:#ffffff; --ink:#111111; --muted:#5f6368; --faint:#9aa0a6;
-  --line:#e8eaed; --panel:#f8f9fa; --dark:#111111;
-  --green:#1a9e4b; --green-dark:#137a39;
+  --line:#e8eaed; --panel:#f8f9fa; --dark:#060a13;
+  --green:#b6f09c; --green-dark:#8fd96f; --green-ink:#2f6b1e;
   --radius:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28,18 +28,19 @@ a{color:inherit}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);z-index:20}
 .header-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.logo{width:32px;height:32px;background:var(--green);color:#fff;border-radius:8px;display:grid;place-items:center;font-size:12px;padding-left:2px;flex:none}
+.logo{width:34px;height:34px;background:#060a13;border-radius:9px;display:grid;place-items:center;flex:none}
+.logo i{width:21px;height:21px;background:var(--green);border-radius:50%;display:grid;place-items:center;color:#0a1606;font-size:9px;font-style:normal;padding-left:2px}
 nav{display:flex;align-items:center;gap:36px;font-size:15px;font-weight:500}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 28px;border-radius:10px;transition:background .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#0a1606;text-decoration:none;font-weight:600;font-size:16px;padding:14px 28px;border-radius:10px;transition:background .15s ease}
 .btn:hover{background:var(--green-dark)}
 .btn-nav{padding:10px 20px;font-size:15px}
 
 /* Hero */
 .hero{padding:64px 0 80px}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--green-dark);text-transform:uppercase;background:#e9f7ee;border:1px solid #cdeeda;padding:7px 14px;border-radius:999px;margin-bottom:28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--green-ink);text-transform:uppercase;background:#f0fbe6;border:1px solid #d9f2c4;padding:7px 14px;border-radius:999px;margin-bottom:28px}
 h1{font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-.035em;margin-bottom:24px}
 h1 .dim{color:var(--faint)}
 .lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:48ch;margin-bottom:36px}
@@ -55,15 +56,15 @@ h1 .dim{color:var(--faint)}
 .panel{background:var(--dark);color:#fff;border-radius:var(--radius);padding:36px}
 .panel-label{font-size:12px;font-weight:700;letter-spacing:.14em;color:#8a8f98;text-transform:uppercase;margin-bottom:12px}
 .panel-title{font-size:26px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.play{width:52px;height:52px;flex:none;border:1px solid #333;border-radius:50%;display:grid;place-items:center;color:#2ecc71;font-size:16px;padding-left:3px}
+.play{width:52px;height:52px;flex:none;border:1px solid #333;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:16px;padding-left:3px}
 .wave{display:flex;align-items:flex-end;gap:3px;height:44px;margin:32px 0 24px}
 .wave i{flex:1;background:#2c2c2c;min-height:4px;border-radius:2px 2px 0 0}
-.wave i.on{background:#2ecc71}
+.wave i.on{background:var(--green)}
 .panel-rows{border-top:1px solid #2c2c2c}
 .panel-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #2c2c2c;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#b9bec7}
 .panel-row:last-child{border-bottom:0;padding-bottom:0}
 .panel-row b{color:#fff;font-weight:500}
-.panel-row .pub{color:#2ecc71}
+.panel-row .pub{color:var(--green)}
 
 /* Sections */
 section{padding:96px 0;border-top:1px solid var(--line)}
@@ -89,7 +90,7 @@ input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background
 
 /* Steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.step-no{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--green);font-weight:500;margin-bottom:20px}
+.step-no{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--green-ink);font-weight:500;margin-bottom:20px}
 .step h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
 .step p{font-size:16px;color:var(--muted)}
 
@@ -103,7 +104,7 @@ input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background
 .price-desc{font-size:16px;color:var(--muted);margin-bottom:28px}
 .price-card ul{list-style:none}
 .price-card li{font-size:16px;padding:10px 0;border-top:1px solid var(--line);display:flex;gap:12px}
-.price-card li::before{content:"✓";color:var(--green);font-weight:700}
+.price-card li::before{content:"✓";color:var(--green-ink);font-weight:700}
 
 /* FAQ */
 .faq{max-width:800px}
@@ -123,7 +124,7 @@ details p{color:var(--muted);font-size:17px;max-width:64ch;padding-bottom:24px}
 
 footer{border-top:1px solid var(--line);padding:40px 0}
 .footer-in{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
-footer a{color:var(--green);font-weight:600;text-decoration:none}
+footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
 
 @media(max-width:900px){
   .container{padding:0 24px}
@@ -155,7 +156,7 @@ footer a{color:var(--green);font-weight:600;text-decoration:none}
 <body>
 <header>
   <div class="container header-in">
-    <a class="brand" href="#top"><span class="logo" aria-hidden="true">▶</span><span>Revid<span style="color:var(--green)">play</span></span></a>
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i>▶</i></span><span>Revid<span style="color:var(--green-ink)">play</span></span></a>
     <nav aria-label="Page">
       <a href="#calculator">Your catalog</a>
       <a href="#how">How it works</a>
@@ -290,7 +291,7 @@ footer a{color:var(--green);font-weight:600;text-decoration:none}
 
 <footer>
   <div class="container footer-in">
-    <a class="brand" href="#top" style="font-size:18px"><span class="logo" aria-hidden="true">▶</span><span>Revid<span style="color:var(--green)">play</span></span></a>
+    <a class="brand" href="#top" style="font-size:18px"><span class="logo" aria-hidden="true"><i>▶</i></span><span>Revid<span style="color:var(--green-ink)">play</span></span></a>
     <span>Done for you, by email. You stay the owner.</span>
     <a href="mailto:jawad@revidplay.studio">jawad@revidplay.studio</a>
   </div>
