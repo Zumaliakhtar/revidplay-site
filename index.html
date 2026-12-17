@@ -189,6 +189,15 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
   .panel-title{font-size:23px}
 }
 .hl{background:linear-gradient(transparent 62%,var(--green) 62%,var(--green) 92%,transparent 92%);padding:0 2px}
+.price-card{cursor:pointer}
+.price-more{margin-top:24px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+.price-more .chev{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;background:#fff}
+.price-card.open .chev{background:var(--ink);color:#fff}
+.price-detail{display:none;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.price-card.open .price-detail{display:block}
+.price-detail h4{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.price-detail p{font-size:16px;color:var(--ink);margin-bottom:14px}
+.price-detail p:last-child{margin-bottom:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -302,6 +311,13 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
             <li>First 20 episodes scheduled</li>
             <li>Daily chain started, 2 episodes a day</li>
           </ul>
+          <div class="price-more"><span>Tap to see what to expect</span><span class="chev">+</span></div>
+          <div class="price-detail">
+            <h4>What happens after you say yes</h4>
+            <p>We audit your channel first and tell you honestly how many videos can work on Spotify. Then we set up your show: cover, title, description and category, in your name. You stay the owner.</p>
+            <p>Your first 20 episodes are uploaded and scheduled, two a day, morning and evening. You check everything before paying the second half.</p>
+            <p><b>Expected:</b> your show live on Spotify with a running daily chain, without recording anything new and without giving us your password.</p>
+          </div>
         </div>
         <div class="price-card">
           <div class="price-name">2 · We manage it for you</div>
@@ -312,6 +328,13 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
             <li>Schedule kept unbroken</li>
             <li>Monthly report by email</li>
           </ul>
+          <div class="price-more"><span>Tap to see what to expect</span><span class="chev">+</span></div>
+          <div class="price-detail">
+            <h4>What happens every month</h4>
+            <p>We keep uploading your videos as episodes and keep the chain unbroken, two a day. New uploads from your channel are added as they come.</p>
+            <p>Once a month you get a simple email report: episodes published, plays, and what is scheduled next. No calls, no dashboard to learn.</p>
+            <p><b>Expected:</b> your Spotify keeps growing while you only focus on YouTube. Stop any month, the show and episodes stay yours.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -392,6 +415,13 @@ footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
   <a class="sticky-mail" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Email: free audit</a>
 </div>
 <script>
+document.querySelectorAll('.price-card').forEach(function(card){
+  card.addEventListener('click',function(){
+    var open=card.classList.toggle('open');
+    card.querySelector('.chev').textContent=open?'–':'+';
+    card.querySelector('.price-more span').textContent=open?'Tap to close':'Tap to see what to expect';
+  });
+});
 document.getElementById('copy-mail').addEventListener('click',function(){
   var b=this;
   navigator.clipboard.writeText('jawad@revidplay.studio').then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy email';},2000);});
