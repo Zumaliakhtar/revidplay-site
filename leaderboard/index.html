@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaderboard</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--text:#111;--muted:#6b6b6b;--faint:#9a9a9a;--border:#e5e5e0;--soft:#f0f0ec;--hover:#e8f7ee;--lime:#1db954}
+html[data-theme=dark]{--bg:#0a0a0a;--surface:#181818;--text:#fff;--muted:#a7a7a7;--faint:#6a6a6a;--border:#2a2a2a;--soft:#121212;--hover:#1f2a22;--lime:#1ed760}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+h1{font-size:38px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+.sub{color:var(--muted);font-size:14px;margin-bottom:24px}.sub b{color:var(--text)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:7px}
+.toggle{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:99px;padding:7px 15px;font-size:13px;font-family:inherit;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px}
+.card{padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.card b{display:block;font-size:25px;letter-spacing:-.02em;margin-bottom:3px}
+.card span{color:var(--muted);font-size:12px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--border);border-radius:9px;font-size:15px;font-family:inherit;outline:none;background:var(--surface);color:var(--text)}
+.hint{color:var(--muted);font-size:13px}
+.tbl{border:1px solid var(--border);border-radius:12px;overflow-x:auto;background:var(--surface)}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;text-align:right;padding:12px 10px;background:var(--soft);cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{background:var(--hover)}th.sorted{color:var(--text)}th .arr{font-size:10px;margin-left:5px;color:var(--lime)}
+td{padding:11px 10px;text-align:right;font-size:14px;border-bottom:1px solid var(--border);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+tbody tr:hover{background:var(--hover)}tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:center}th:nth-child(2),td:nth-child(2){text-align:left}th:last-child,td:last-child{text-align:center}
+.rank{width:48px}.badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--soft);border:1px solid var(--border);color:var(--muted);font-size:13px}
+.name{font-weight:600;color:var(--text);max-width:248px;overflow:hidden;text-overflow:ellipsis}
+.plays{color:var(--text);font-weight:600}.zero{color:var(--faint)}
+.pill{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--muted);border:1px solid var(--border)}
+.tabs{display:flex;gap:8px;margin:0 0 20px}.tab{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:99px;padding:9px 18px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}.tab.on{background:var(--lime);color:#000;border-color:var(--lime)}
+.foot{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.6}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tag{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.tag b{color:var(--text)}.tag.on{background:var(--text);color:var(--bg);border-color:var(--text)}.tag.on b{color:var(--bg)}
+.tag.inactive{border-color:#e5484d;color:#e5484d}.tag.inactive b{color:#e5484d}.tag.inactive.on{background:#e5484d;color:#fff}.tag.inactive.on b{color:#fff}
+.pill.active{background:#12351f;color:#3ddc84;border-color:#1e5c38}.pill.inactive{background:#3d1416;color:#ff6b6f;border-color:#7a2126;font-weight:700}
+.pill.hold{background:#3a2f10;color:#f5c542;border-color:#6b5716}.pill.parked{background:var(--soft);color:var(--muted)}.pill.complete{background:var(--soft);color:var(--faint)}
+tbody tr{cursor:pointer}tr.is-inactive td:first-child{box-shadow:inset 3px 0 0 #e5484d}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}.sheet{background:var(--surface);color:var(--text);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:16px;margin:16px}}
+.sheet h2{margin:0 36px 4px 0;font-size:21px;line-height:1.25}.sheet .who{color:var(--muted);font-size:13px;margin-bottom:14px}
+.x{float:right;border:1px solid var(--border);background:var(--soft);color:var(--text);border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.kv{border:1px solid var(--border);border-radius:10px;padding:10px 12px}.kv b{display:block;font-size:18px}.kv span{color:var(--muted);font-size:12px}
+.note{border:1px solid var(--border);border-radius:10px;padding:12px;font-size:14px;line-height:1.55;margin:10px 0}.note.red{border-color:#7a2126;background:#2a1012;color:#ffb3b5}
+html[data-theme=light] .note.red{background:#fff0f0;color:#8f1d22}html[data-theme=light] .pill.active{background:#e4f6ea;color:#137333}html[data-theme=light] .pill.inactive{background:#fde8e8;color:#b3261e}html[data-theme=light] .pill.hold{background:#fdf3d7;color:#7a5b00}
+.sheet a{color:var(--lime);font-weight:600}
+@media(max-width:640px){.wrap{padding:28px 14px 48px}h1{font-size:31px}.card b{font-size:22px}}
+</style></head><body><div class="wrap">
+<div class="topbar"><div><div class="eyebrow">Spotify shows</div>
+<h1>Leaderboard</h1></div><button class="toggle" id="themeBtn" type="button">Dark</button></div>
+<div class="sub" id="updated">Loading...</div><div class="tabs"><button class="tab on" id="tabShows" type="button">Shows Analytics</button><button class="tab" id="tabOps" type="button">Agent Operations</button></div><div id="secShows">
+<div class="cards" id="cards"></div>
+<div class="tags" id="tags"></div><div class="bar"><input type="search" id="q" placeholder="Search a show..."><span class="hint">Tag click = sirf wohi shows · Show click = details</span></div>
+<div class="tbl"><table>
+<thead><tr>
+<th data-k="rank">#</th><th data-k="show_name">Show</th><th data-k="plays30">Plays 30d</th>
+<th data-k="per_ep">Per episode</th><th data-k="audience">Audience</th><th data-k="hours">Hours</th>
+<th data-k="published">Published</th><th data-k="scheduled">Scheduled</th><th data-k="total_episodes">Episodes</th><th data-k="today">Today</th><th data-k="status">Status</th>
+</tr></thead><tbody id="rows"><tr><td colspan="11">Loading...</td></tr></tbody></table></div>
+</div><div id="secOps" style="display:none"><div class="cards" id="opsCards"></div><div class="bar"><span class="hint">Click a column to sort</span></div><div class="tbl"><table><thead><tr><th data-ok="slug">Agent</th><th data-ok="show_name">Show</th><th data-ok="h60">Uploads 60m</th><th data-ok="h24">Uploads 24h</th><th data-ok="last_at">Last report</th></tr></thead><tbody id="opsRows"></tbody></table></div></div><div class="foot">Inactive = show ban chuka hai lekin aaj 0 videos lagi, ya schedule/block ki wajah se kaam ruka hai (red tag). Plays, audience and hours are for the last 30 days. This page updates itself every hour.</div>
+</div><div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script>window.__LB__={"snapshot":{"generated_at_pkt":"2026-12-20 01:10","totals":{"shows":45,"total_episodes":7211,"published":621,"scheduled":6049,"draft":541,"plays30":5148,"audience":1082,"hours":4021.92},"shows":[{"slug":"hora-da-hist-ria-conversatoon-hist-ria-completa-dos-desenhos","show_id":"0k5TZLdmhTzwTLAsNdN7t9","show_name":"Hora da História ConversaToon | História Completa dos Desenhos","plays30":0,"draft":2,"audience":0,"hours":0,"published":2,"scheduled":43,"total_episodes":47},{"slug":"benn-jordan-tech-surveillance-and-science-investigations","show_id":"5XdqtlBgRlAAdJRFKMJeG7","show_name":"Benn Jordan | Tech Surveillance and Science Investigations","plays30":0,"draft":0,"audience":0,"hours":0,"published":5,"scheduled":54,"total_episodes":59},{"slug":"brew-mystery-stories-solved","show_id":"4BB9QXTtjX2imqrI74yqIe","show_name":"Brew | Mystery Stories Solved","plays30":0,"draft":0,"audience":0,"hours":0,"published":0,"scheduled":0,"total_episodes":0},{"slug":"canal-top10-hist-ria-geografia-e-ci-ncia","show_id":"25ISg92XlYP57ShoNE60Y0","show_name":"Canal Top10 | História, Geografia e Ciência","plays30":0,"draft":0,"audience":0,"hours":0,"published":0,"scheduled":0,"total_episodes":0},{"slug":"city-prepping","show_id":"70QXWpjlIJ0jWMpsuCMq6P","show_name":"City Prepping","plays30":14,"draft":0,"audience":4,"hours":3.33,"published":12,"scheduled":429,"total_episodes":441},{"slug":"clark-resumo-de-filme-e-s-rie-hist-ria-completa","show_id":"6WfPrhJek2AOu3eBouQw3x","show_name":"Clark | Resumo de Filme e Série História Completa","plays30":0,"draft":0,"audience":0,"hours":0,"published":0,"scheduled":0,"total_episodes":0},{"slug":"cruel-crime-tv","show_id":"0ESgBIxR6R2TPyc4OOuBO0","show_name":"Cruel Crime Tv","plays30":0,"draft":20,"audience":0,"hours":0,"published":20,"scheduled":145,"total_episodes":185},{"slug":"damon-cassidy-economy-money-amp-society-explained","show_id":"4v0GWkBD255kIR7zjWLjWh","show_name":"Damon Cassidy | Economy, Money &amp; Society Explained","plays30":0,"draft":35,"audience":0,"hours":0,"published":10,"scheduled":80,"total_episodes":125},{"slug":"darkness-prevails","show_id":"0r8EapTDMZCJlXYgpy13Fz","show_name":"Darkness Prevails","plays30":3290,"draft":135,"audience":749,"hours":3279.21,"published":48,"scheduled":124,"total_episodes":307},{"slug":"derrotando-filmes-resumo-de-filme-de-terror-hist-ria-completa","show_id":"1IsRiXw2tKFKdBqm1VOYnk","show_name":"Derrotando Filmes | Resumo de Filme de Terror História Completa","plays30":0,"draft":0,"audience":0,"hours":0,"published":0,"scheduled":0,"total_episodes":0},{"slug":"didi-chandouidoui-myst-res-th-ories-amp-icebergs","show_id":"5VGjsoA1rMFQqLuwPwGzp3","show_name":"Didi Chandouidoui | Mystères, Théories &amp; Icebergs","plays30":13,"draft":19,"audience":3,"hours":5.52,"published":10,"scheduled":161,"total_episodes":190},{"slug":"die-ewige-jugend","show_id":"72a7qd9aJlqZHJ9SPZc51C","show_name":"Die ewige Jugend","plays30":1,"draft":3,"audience":1,"hours":0,"published":25,"scheduled":57,"total_episodes":85},{"slug":"dr-veller","show_id":"0aRRdTi2SCrHOulT6fDqTp","show_name":"Dr. Veller","plays30":7,"draft":2,"audience":4,"hours":1.66,"published":16,"scheduled":201,"total_episodes":219},{"slug":"drachinifel","show_id":"0CvlmaCz4awkOLk4CBWCCL","show_name":"Drachinifel","plays30":36,"draft":0,"audience":15,"hours":23.6,"published":16,"scheduled":144,"total_episodes":160},{"slug":"e-penser-2-0","show_id":"7byGnu50H2KAW49yIllBmg","show_name":"e-penser 2.0","plays30":0,"draft":1,"audience":0,"hours":0,"published":14,"scheduled":149,"total_episodes":164},{"slug":"emortalmarcus-analog-horror-explained-amp-internet-horror-lore","show_id":"4Sppmtl9N8YkM1za9G1Qef","show_name":"EmortalMarcus | Analog Horror Explained &amp; Internet Horror Lore","plays30":33,"draft":11,"audience":13,"hours":12.4,"published":12,"scheduled":108,"total_episodes":131},{"slug":"fizhy","show_id":"2G9nQosuuYl6as5FoWftiN","show_name":"Fizhy","plays30":2,"draft":0,"audience":2,"hours":0.94,"published":12,"scheduled":197,"total_episodes":209},{"slug":"gripped-true-crime","show_id":"4zFEWkp4QTzGUQ2XiSdmsD","show_name":"GRIPPED: True Crime","plays30":2,"draft":0,"audience":2,"hours":0.3,"published":18,"scheduled":106,"total_episodes":124},{"slug":"historia-incomprendida","show_id":"5MpfBrQGI0yZMrkMokFQ2O","show_name":"Historia Incomprendida","plays30":1108,"draft":4,"audience":143,"hours":332.64,"published":34,"scheduled":268,"total_episodes":306},{"slug":"hunter-gaming-histoire-et-lore-des-jeux-vid-o","show_id":"4lL5iM0WGduF4okR16la6Z","show_name":"Hunter Gaming | Histoire et lore des jeux vidéo","plays30":0,"draft":26,"audience":0,"hours":0,"published":4,"scheduled":52,"total_episodes":82},{"slug":"izzzyzzz-internet-mysteries-rabbit-holes-amp-weird-web-stories","show_id":"2wUWOYsVyJ0TOW9sXf3Z6Y","show_name":"Izzzyzzz | Internet Mysteries, Rabbit Holes &amp; Weird Web Stories","plays30":0,"draft":0,"audience":0,"hours":0,"published":6,"scheduled":143,"total_episodes":149},{"slug":"kiki-chanel-influencer-drama-mlm-amp-internet-scandals","show_id":"0PKPhtkVYS0FT4ZMElpSl9","show_name":"Kiki Chanel | Influencer Drama, MLM &amp; Internet Scandals","plays30":0,"draft":0,"audience":0,"hours":0,"published":10,"scheduled":290,"total_episodes":300},{"slug":"kto","show_id":"0d00FxBmUcDBm7Frgf24m3","show_name":"KTO","plays30":0,"draft":34,"audience":0,"hours":0,"published":12,"scheduled":184,"total_episodes":230},{"slug":"manhwa-fresh-manhwa-recap-complete-stories-explained","show_id":"7xRYoQFFiXmAeGi8leqFRJ","show_name":"Manhwa Fresh | Manhwa Recap Complete Stories Explained","plays30":0,"draft":35,"audience":0,"hours":0,"published":3,"scheduled":95,"total_episodes":133},{"slug":"min-i-criminale-cazuri-reale-de-crim","show_id":"07rkvJNcrFu02ZIsmBoCaW","show_name":"Minți criminale | Cazuri Reale de Crimă","plays30":6,"draft":55,"audience":2,"hours":1.25,"published":12,"scheduled":93,"total_episodes":160},{"slug":"missing-void","show_id":"5MuRoj4g8vxmJ9jZG18coV","show_name":"Missing Void","plays30":13,"draft":2,"audience":5,"hours":6.35,"published":15,"scheduled":176,"total_episodes":193},{"slug":"movieflame-harry-potter-amp-movie-franchise-lore-explained","show_id":"5UXpn6SRC5YnzgnnvIx6MY","show_name":"MovieFlame | Harry Potter &amp; Movie Franchise Lore Explained","plays30":0,"draft":1,"audience":0,"hours":0,"published":0,"scheduled":40,"total_episodes":41},{"slug":"nardwuar-music-celebrity-interviews","show_id":"3DL1qbKadIzv8tubJwNFyM","show_name":"Nardwuar | Music Celebrity Interviews","plays30":0,"draft":0,"audience":0,"hours":0,"published":0,"scheduled":0,"total_episodes":0},{"slug":"nerdslayer-studios","show_id":"1rEDF2higDqctnzZ1SYUj7","show_name":"nerdSlayer Studios","plays30":0,"draft":1,"audience":0,"hours":0,"published":15,"scheduled":163,"total_episodes":179},{"slug":"nick-y-ya-resumen-de-manhwa-y-anime-completo","show_id":"1NMD2cdejDQ4D359AANFtN","show_name":"Nick Y Ya | Resumen de Manhwa y Anime Completo","plays30":0,"draft":84,"audience":0,"hours":0,"published":0,"scheduled":1,"total_episodes":85},{"slug":"oceanliner-designs","show_id":"0zCppXQyaBQ9IXqWwFP6Ku","show_name":"Oceanliner Designs","plays30":114,"draft":0,"audience":22,"hours":50.73,"published":14,"scheduled":113,"total_episodes":127},{"slug":"quinton-reviews-icarly-victorious-amp-nickelodeon-deep-dives","show_id":"5GqZgDJF5FJbKM20jZLw3L","show_name":"Quinton Reviews | iCarly, Victorious &amp; Nickelodeon Deep Dives","plays30":0,"draft":2,"audience":0,"hours":0,"published":0,"scheduled":1,"total_episodes":3},{"slug":"restons-prudents","show_id":"5bzlnjOiovhPeKtYRRgxyQ","show_name":"Restons Prudents","plays30":25,"draft":7,"audience":9,"hours":12.02,"published":13,"scheduled":120,"total_episodes":140},{"slug":"shrouded-hand","show_id":"0wivCswvEg1GnHR8BNfvFX","show_name":"Shrouded Hand","plays30":20,"draft":1,"audience":9,"hours":5.18,"published":14,"scheduled":250,"total_episodes":265},{"slug":"snapped-true-crime","show_id":"6ihLaKUYmUSyFQm0YHHlSg","show_name":"Snapped True Crime","plays30":0,"draft":1,"audience":0,"hours":0,"published":20,"scheduled":201,"total_episodes":222},{"slug":"stories-of-anna","show_id":"4GC8TPphZgnx6Kid2iwVrU","show_name":"Stories of Anna","plays30":0,"draft":0,"audience":0,"hours":0,"published":24,"scheduled":133,"total_episodes":157},{"slug":"strange-ons-internet-culture-deep-dives-and-weird-web-stories","show_id":"68PzqxS8vUGrBZfqCObNSN","show_name":"STRANGE ÆONS | Internet Culture Deep Dives and Weird Web Stories","plays30":0,"draft":0,"audience":0,"hours":0,"published":4,"scheduled":84,"total_episodes":88},{"slug":"superhorrorbro-horror-game-lore-amp-stories-explained","show_id":"0VacQFYYYYYtodkG8UU9No","show_name":"SuperHorrorBro | Horror Game Lore &amp; Stories Explained","plays30":26,"draft":26,"audience":10,"hours":5.35,"published":10,"scheduled":177,"total_episodes":213},{"slug":"history-underground","show_id":"08Pq66l3nOU9YlqzBWIyCk","show_name":"The History Underground","plays30":0,"draft":1,"audience":0,"hours":0,"published":29,"scheduled":350,"total_episodes":380},{"slug":"the-iron-rose","show_id":"3hpwPjIk93ha6xKcb1pXRc","show_name":"The Iron Rose","plays30":0,"draft":0,"audience":0,"hours":0,"published":24,"scheduled":76,"total_episodes":100},{"slug":"true-crime-time-asmr","show_id":"6kvE9RtfjciDeNUSeGdy08","show_name":"True Crime Time ASMR","plays30":198,"draft":0,"audience":33,"hours":126.47,"published":35,"scheduled":426,"total_episodes":461},{"slug":"unit-522","show_id":"57G2DaBe5si773wkjWtxx6","show_name":"UNIT #522","plays30":207,"draft":33,"audience":46,"hours":139.2,"published":32,"scheduled":214,"total_episodes":279},{"slug":"universe-inside-you","show_id":"0vqwRE1QPvywAawtqtCV95","show_name":"Universe Inside You","plays30":0,"draft":0,"audience":0,"hours":0,"published":22,"scheduled":181,"total_episodes":203},{"slug":"vaatividya-dark-souls-elden-ring-amp-bloodborne-lore-explained","show_id":"7C5OieZq5yuP8Esh6a6lJ9","show_name":"VaatiVidya | Dark Souls, Elden Ring &amp; Bloodborne Lore Explained","plays30":21,"draft":0,"audience":7,"hours":9.25,"published":12,"scheduled":87,"total_episodes":99},{"slug":"wise-revenge","show_id":"1y6bdleds0iaUid7uOgbPa","show_name":"Wise Revenge","plays30":12,"draft":0,"audience":3,"hours":6.52,"published":37,"scheduled":133,"total_episodes":170}]},"ops":[{"slug":"astronogeek","show_name":"AstronoGeek","status":"parked","display_name":"AstronoGeek agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"city-prepping","show_name":"City Prepping","status":"active","display_name":"City agent","h60":0,"h24":258,"today":0,"last_at":"2026-12-19T16:14:00.602Z"},{"slug":"damon-cassidy","show_name":"Damon Cassidy","status":"active","display_name":"Dr. Veller agent","h60":0,"h24":0,"today":0,"last_at":"2026-12-19T20:32:06.269Z"},{"slug":"darkness-prevails","show_name":"Darkness Prevails","status":"active","display_name":"Darkness agent","h60":0,"h24":1,"today":0,"last_at":"2026-12-19T20:47:45.965Z"},{"slug":"didi-chandouidoui","show_name":"Didi Chandouidoui","status":"parked","display_name":"Historia agent","h60":0,"h24":0,"today":0,"last_at":"2026-12-18T21:06:07.331Z"},{"slug":"dr-veller","show_name":"Dr. Veller","status":"parked","display_name":"Dr. Veller agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"drachinifel","show_name":"Drachinifel","status":"parked","display_name":"Kiki agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"e-penser-2","show_name":"Benn Jordan","status":"complete","display_name":"e-penser agent","h60":0,"h24":0,"today":0,"last_at":"2026-12-19T13:51:07.261Z"},{"slug":"emortalmarcus","show_name":"Quinton Reviews","status":"active","display_name":"Oceanliner agent","h60":1,"h24":2,"today":2,"last_at":"2026-12-19T20:35:02.318Z"},{"slug":"fizhy","show_name":"Fizhy","status":"complete","display_name":"Fizhy agent","h60":0,"h24":0,"today":0,"last_at":"2026-12-18T19:06:19.690Z"},{"slug":"gripped-true-crime","show_name":"GRIPPED: True Crime","status":"complete","display_name":"GRIPPED agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"historia-incomprendida","show_name":"Historia Incomprendida","status":"parked","display_name":"Historia agent","h60":0,"h24":0,"today":0,"last_at":"2026-12-18T18:19:34.400Z"},{"slug":"history-underground","show_name":"The History Underground","status":"retired","display_name":"Edison agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"hora-da-historia","show_name":"Hora da Historia ConversaToon | Historia Completa dos Desenhos","status":"hold","display_name":"Hora da Historia ConversaToon","h60":0,"h24":45,"today":0,"last_at":"2026-12-19T15:59:04.634Z"},{"slug":"hunter-gaming","show_name":"Hunter Gaming","status":"active","display_name":"Hunter Gaming agent","h60":0,"h24":30,"today":1,"last_at":"2026-12-19T19:04:42.368Z"},{"slug":"kiki-chanel","show_name":"Kiki Chanel","status":"complete","display_name":"Kiki agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"kto","show_name":"KTO","status":"hold","display_name":"KTO agent","h60":0,"h24":24,"today":0,"last_at":"2026-12-19T13:50:52.263Z"},{"slug":"manhwa-fresh","show_name":"Manhwa Fresh","status":"active","display_name":"Kiki agent","h60":9,"h24":70,"today":9,"last_at":"2026-12-19T20:40:19.273Z"},{"slug":"minti-criminale","show_name":"Minți criminale","status":"active","display_name":"Missing Void agent","h60":2,"h24":7,"today":3,"last_at":"2026-12-19T20:38:57.539Z"},{"slug":"missing-void","show_name":"Missing Void","status":"complete","display_name":"Missing Void agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"movieflame","show_name":"MovieFlame","status":"active","display_name":"Restons agent","h60":4,"h24":44,"today":5,"last_at":"2026-12-19T20:51:28.937Z"},{"slug":"nerdslayer-studios","show_name":"nerdSlayer Studios","status":"active","display_name":"nerdSlayer agent","h60":3,"h24":116,"today":9,"last_at":"2026-12-19T20:41:26.027Z"},{"slug":"nick-y-ya","show_name":"Nick Y Ya","status":"active","display_name":"AstronoGeek agent","h60":0,"h24":4,"today":0,"last_at":"2026-12-19T20:26:32.751Z"},{"slug":"oceanliner-designs","show_name":"Oceanliner Designs","status":"parked","display_name":"Oceanliner agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"restons-prudents","show_name":"Restons Prudents","status":"hold","display_name":"Restons agent","h60":0,"h24":0,"today":0,"last_at":"2026-12-18T18:52:57.387Z"},{"slug":"shrouded-hand","show_name":"Shrouded Hand","status":"hold","display_name":"Shrouded agent","h60":0,"h24":18,"today":0,"last_at":"2026-12-19T14:04:18.223Z"},{"slug":"snapped-true-crime","show_name":"Snapped True Crime","status":"retired","display_name":"Snapped agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"strange-aeons","show_name":"STRANGE ÆONS","status":"hold","display_name":"Fizhy agent","h60":0,"h24":3,"today":0,"last_at":"2026-12-19T12:26:30.393Z"},{"slug":"superhorrorbro","show_name":"SuperHorrorBro","status":"complete","display_name":"SuperHorrorBro agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"true-crime-time-asmr","show_name":"True Crime Time ASMR","status":"retired","display_name":"Edison agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"unit-522","show_name":"UNIT #522","status":"active","display_name":"SuperHorrorBro agent","h60":0,"h24":0,"today":0,"last_at":"2026-12-19T20:24:35.230Z"},{"slug":"universe-inside-you","show_name":"Universe Inside You","status":"retired","display_name":"Universe agent","h60":0,"h24":0,"today":0,"last_at":null},{"slug":"vaatividya","show_name":"Izzzyzzz","status":"complete","display_name":"Vaati agent","h60":0,"h24":0,"today":0,"last_at":"2026-12-18T19:02:45.259Z"}],"updated_at":"2026-12-19T20:10:59.448Z"};</script>
+<script>
+(function(){var t=localStorage.getItem("lb-theme")||"dark";
+function apply(x){document.documentElement.dataset.theme=x;document.getElementById("themeBtn").textContent=x==="dark"?"Light":"Dark";localStorage.setItem("lb-theme",x);}
+apply(t);document.getElementById("themeBtn").addEventListener("click",function(){apply(document.documentElement.dataset.theme==="dark"?"light":"dark");});})();
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+let shows=[],sortKey="plays30",sortDir=-1,tagFilter="all";
+// Roster truth (19 Dec 2026 master list): shows whose agent has moved on /
+// stock finished. Activity (today landed, last report) is auto from D1
+// reports; only this roster category is maintained at launch/park time.
+const HOLD=["hora da hist","strange","shrouded hand","kto","benn jordan"];
+const PARKED=["historia incomprendida","fizhy","dr. veller","emortalmarcus","restons prudents","oceanliner designs","stories of anna","didi chandouidoui","drachinifel"];
+const COMPLETE=["kiki chanel","superhorrorbro","gripped","missing void","e-penser","cruel crime","snapped","true crime time asmr","history underground","universe inside you","vaatividya","izzzyzzz"];
+const AGENT={"manhwa fresh":["Kiki Chanel","Manhwa Fresh","manhwa-fresh"],"nerdslayer":["nerdSlayer","nerdSlayer Studios","nerdslayer-studios"],"city prepping":["True Crime Time ASMR","City Prepping","city-prepping"],"movieflame":["Restons Prudents","MovieFlame","movieflame"],"hunter gaming":["GRIPPED","Hunter Gaming","hunter-gaming"],"min":["Missing Void","Minți criminale","minti-criminale"],"die ewige":["Muse apna show","Die ewige Jugend",""],"quinton":["Oceanliner Designs","Quinton Reviews","emortalmarcus"],"nick y ya":["AstronoGeek","Nick Y Ya","nick-y-ya"],"damon cassidy":["Dr. Veller","Damon Cassidy","damon-cassidy"],"darkness prevails":["Darkness Prevails","Darkness Prevails","darkness-prevails"],"unit":["SuperHorrorBro","UNIT #522","unit-522"],"hora da hist":["Historia Incomprendida","Hora da História","hora-da-historia"],"strange":["Fizhy","STRANGE ÆONS","strange-aeons"],"shrouded":["Shrouded Hand","Shrouded Hand","shrouded-hand"],"kto":["Universe Inside You","KTO","kto"],"benn jordan":["e-penser 2.0","Benn Jordan","e-penser-2"],"derrotando filmes":["Naya loop agent","Derrotando Filmes","derrotando-filmes"],"canal top10":["Naya loop agent","Canal Top10","canal-top10"],"clark":["Naya loop agent","Clark","clark"],"nardwuar":["Naya loop agent","Nardwuar","nardwuar"],"brew":["Naya loop agent","Brew","brew"]};
+const TARGET={"quinton":120,"nick y ya":120,"movieflame":120,"hunter gaming":202,"nerdslayer":260,"min":294,"damon cassidy":92,"hora da hist":46,"strange":88,"shrouded":264,"kto":196,"benn jordan":56,"derrotando filmes":120,"canal top10":120,"clark":120,"nardwuar":120,"brew":120};
+const NOTE={"quinton":"Show khaali para tha, 19 Dec sham start hua. Rank 1 landing proof baqi, target 120, 20+/day.","nick y ya":"Drafts tayyar hain lekin schedule error aya tha, Rank 1 schedule ho gaya. Baqi drafts schedule karne hain, jo error de usay chor kar agla.","damon cassidy":"Aaj 0 lagi. Rank 65 + 73 baqi, problem-parked. Ek attempt guide gaya hai.","darkness prevails":"Memory hold. Pick 134 prep tayyar, memory free hote hi upload. Gentle support, pressure nahi.","unit":"Memory hold. Rank 241 prep tayyar (241-260), memory free hote hi upload.","the iron rose":"Agent/count verify baqi hai, is liye inactive dikh raha hai. Chhupaya nahi gaya.","wise revenge":"Agent/count verify baqi hai, is liye inactive dikh raha hai. Chhupaya nahi gaya.","hora da hist":"Stock khatam 45/46. Rank 3 draft Jawad ke faislay par hai. Agent next show ke intezar mein.","strange":"Stock khatam, final 88. Agent hold, next show aligned slot se milega.","shrouded":"Stock khatam 264. Agent hold, next show aligned slot se milega.","kto":"196/196 complete. Agent free, next show aligned slot se milega.","benn jordan":"56/56 complete. Agent free, next show aligned slot se milega.","derrotando filmes":"Naya loop agent Show 1/5. Agent start baqi, is liye inactive. Target pehle 120, loop 120-240-300.","canal top10":"Naya loop agent Show 2/5 queue. Derrotando 120 ke baad start, is liye inactive.","clark":"Naya loop agent Show 3/5 queue. Canal Top10 120 ke baad start, is liye inactive.","nardwuar":"Naya loop agent Show 4/5 queue. Clark 120 ke baad start, is liye inactive.","brew":"Naya loop agent Show 5/5 queue. Nardwuar 120 ke baad start, is liye inactive."};
+const esc=x=>String(x||"").replace(/&amp;/g,"&").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function keyOf(x){const n=String(x.show_name||"").toLowerCase();for(const k in AGENT)if(n.includes(k))return k;for(const k in NOTE)if(n.includes(k))return k;return n;}
+function enrich(x,ops){
+  const n=String(x.show_name||"").toLowerCase(),k=keyOf(x),a=AGENT[k];
+  x.agent=a?("Pehle: "+a[0]+" → Abhi: "+a[1]):"Agent verify baqi";
+  const o=a&&a[2]?ops[a[2]]:null;
+  x.today=o?o.today:0;x.last_at=o?o.last_at:null;x.h24=o?o.h24:0;
+  x.draft=Math.max(0,(x.total_episodes||0)-(x.published||0)-(x.scheduled||0));
+  x.target=TARGET[k]||300;x.remaining=Math.max(0,x.target-(x.total_episodes||0));
+  x.note=NOTE[k]||"";
+  if(COMPLETE.some(c=>n.includes(c)))x.cat="complete";
+  else if(HOLD.some(c=>n.includes(c)))x.cat="hold";
+  else if(PARKED.some(c=>n.includes(c)))x.cat="parked";
+  else if(n.includes("iron rose")||n.includes("wise revenge"))x.cat="inactive";
+  else if(n.includes("nick y ya")&&(x.scheduled||0)<=1)x.cat="inactive";
+  else if(n.includes("quinton")&&(x.total_episodes||0)===0)x.cat="inactive";
+  else if(a&&x.today===0&&!n.includes("die ewige"))x.cat="inactive";
+  else x.cat="active";
+  x.status={active:"Active",inactive:"Inactive",hold:"Hold / Agent Free",parked:"Parked",complete:"Complete"}[x.cat];
+  return x;
+}
+function renderTags(){
+  const defs=[["all","All"],["active","Active"],["inactive","Inactive"],["hold","Hold / Agent Free"],["parked","Parked"],["complete","Complete"]];
+  document.getElementById("tags").innerHTML=defs.map(d=>{
+    const c=d[0]==="all"?shows.length:shows.filter(x=>x.cat===d[0]).length;
+    return '<button type="button" class="tag '+d[0]+(tagFilter===d[0]?" on":"")+'" data-tag="'+d[0]+'">'+d[1]+' <b>'+c+'</b></button>';
+  }).join("");
+  document.querySelectorAll(".tag").forEach(b=>b.addEventListener("click",()=>{tagFilter=b.dataset.tag;render();}));
+}
+function openDetail(x){
+  const last=x.last_at?new Date(x.last_at).toLocaleString("en-GB",{timeZone:"Asia/Karachi",hour12:true,day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+" PKT":"No report yet";
+  const link=x.show_id?'<p><a href="https://open.spotify.com/show/'+x.show_id+'" target="_blank" rel="noopener">Spotify par show kholo</a></p>':"";
+  document.getElementById("sheet").innerHTML='<button class="x" id="xBtn" type="button">×</button><h2>'+esc(x.show_name)+'</h2><div class="who">'+esc(x.agent)+'</div><span class="pill '+x.cat+'">'+x.status+'</span>'+
+  '<div class="grid"><div class="kv"><b>'+fmt(x.total_episodes)+'</b><span>Total videos lagi</span></div><div class="kv"><b>'+fmt(x.today)+'</b><span>Aaj lagi (reports)</span></div>'+
+  '<div class="kv"><b>'+fmt(x.remaining)+'</b><span>Baqi (target '+fmt(x.target)+')</span></div><div class="kv"><b>'+fmt(x.plays30)+'</b><span>Plays 30d</span></div>'+
+  '<div class="kv"><b>'+fmt(x.published)+'</b><span>Published</span></div><div class="kv"><b>'+fmt(x.scheduled)+'</b><span>Scheduled</span></div>'+
+  '<div class="kv"><b>'+fmt(x.draft)+'</b><span>Draft</span></div><div class="kv"><b style="font-size:14px;padding-top:4px">'+last+'</b><span>Last activity</span></div></div>'+
+  (x.note?'<div class="note'+(x.cat==="inactive"?" red":"")+'"><b>'+(x.cat==="inactive"?"Masla / next action: ":"Note: ")+'</b>'+esc(x.note)+'</div>':"")+link;
+  document.getElementById("modal").classList.add("open");
+  document.getElementById("xBtn").addEventListener("click",closeDetail);
+}
+function closeDetail(){document.getElementById("modal").classList.remove("open");}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeDetail();});
+function render(){
+  renderTags();
+  document.querySelectorAll("#secShows th").forEach(th=>{const on=th.dataset.k===sortKey;th.classList.toggle("sorted",on);
+    th.innerHTML=th.textContent.replace(/[ ▲▼]+$/,"")+(on?'<span class="arr">'+(sortDir<0?"▼":"▲")+"</span>":"");});
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  let list=shows.filter(x=>(tagFilter==="all"||x.cat===tagFilter)&&(!q||String(x.show_name||x.slug).toLowerCase().includes(q)));
+  list.sort((a,b)=>{
+    if(sortKey==="rank")return sortDir*(a.rank-b.rank);
+    let va=a[sortKey],vb=b[sortKey];
+    if(typeof va==="string")return sortDir*va.localeCompare(vb);
+    return sortDir*((va||0)-(vb||0));
+  });
+  document.getElementById("rows").innerHTML=list.map(x=>{
+    const z=v=>v?"":' zero';
+    return '<tr data-rank="'+x.rank+'" class="'+(x.cat==="inactive"?"is-inactive":"")+'"><td class="rank"><span class="badge">'+x.rank+'</span></td><td class="name" title="'+esc(x.show_name)+'">'+esc(x.show_name)+'</td><td class="plays'+z(x.plays30)+'">'+fmt(x.plays30)+'</td><td class="'+z(x.per_ep).trim()+'">'+
+    (x.per_ep?x.per_ep.toFixed(1):"0")+'</td><td class="'+z(x.audience).trim()+'">'+fmt(x.audience)+'</td><td class="'+z(Math.round(x.hours||0)).trim()+'">'+fmt(Math.round(x.hours||0))+
+    '</td><td class="'+z(x.published).trim()+'">'+fmt(x.published)+'</td><td class="'+z(x.scheduled).trim()+'">'+fmt(x.scheduled)+'</td><td class="'+z(x.total_episodes).trim()+'">'+fmt(x.total_episodes)+
+    '</td><td class="plays'+z(x.today)+'">'+fmt(x.today)+'</td><td><span class="pill '+x.cat+'">'+x.status+'</span></td></tr>';
+  }).join("")||'<tr><td colspan="11">Is tag mein koi show nahi.</td></tr>';
+  document.querySelectorAll("#rows tr[data-rank]").forEach(tr=>tr.addEventListener("click",()=>{
+    const x=shows.find(s=>s.rank===Number(tr.dataset.rank));if(x)openDetail(x);
+  }));
+}
+function setTab(ops){document.getElementById("secShows").style.display=ops?"none":"";document.getElementById("secOps").style.display=ops?"":"none";document.getElementById("tabShows").classList.toggle("on",!ops);document.getElementById("tabOps").classList.toggle("on",ops);}
+document.getElementById("tabShows").addEventListener("click",()=>setTab(false));
+document.getElementById("tabOps").addEventListener("click",()=>setTab(true));
+document.getElementById("q").addEventListener("input",render);
+document.querySelectorAll("#secShows th").forEach(th=>th.addEventListener("click",()=>{
+  const k=th.dataset.k; if(!k)return;
+  if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==="show_name"||k==="status")?1:-1;}
+  render();
+}));
+let opsData=[],opsKey="h24",opsDir=-1;
+function renderOps(){
+  document.querySelectorAll("#secOps th").forEach(th=>{const on=th.dataset.ok===opsKey;th.classList.toggle("sorted",on);
+    th.innerHTML=th.textContent.replace(/[ ▲▼]+$/,"")+(on?'<span class="arr">'+(opsDir<0?"▼":"▲")+"</span>":"");});
+  const list=opsData.slice().sort((a,b)=>{
+    let va=a[opsKey],vb=b[opsKey];
+    if(opsKey==="last_at"){va=va?Date.parse(va):0;vb=vb?Date.parse(vb):0;return opsDir*(va-vb);}
+    if(typeof va==="string"||typeof vb==="string")return opsDir*String(va||"").localeCompare(String(vb||""));
+    return opsDir*((va||0)-(vb||0));
+  });
+  document.getElementById("opsRows").innerHTML=list.map(x=>'<tr><td class="name">'+String(x.slug).replace(/</g,"&lt;")+'</td><td class="name">'+String(x.show_name||"").replace(/</g,"&lt;")+'</td><td class="plays">'+x.h60+'</td><td class="plays">'+x.h24+'</td><td>'+(x.last_at?new Date(x.last_at).toLocaleString("en-GB",{timeZone:"Asia/Karachi",hour12:true,day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"-")+'</td></tr>').join("")||'<tr><td colspan="5">No reports yet.</td></tr>';
+}
+document.querySelectorAll("#secOps th").forEach(th=>th.addEventListener("click",()=>{
+  const k=th.dataset.ok; if(!k)return;
+  if(opsKey===k)opsDir*=-1;else{opsKey=k;opsDir=(k==="slug"||k==="show_name")?1:-1;}
+  renderOps();
+}));
+(window.__LB__?Promise.resolve(window.__LB__):fetch("/api/leaderboard").then(r=>r.json())).then(d=>{
+  const s=d.snapshot||{},t=s.totals||{};
+  document.getElementById("updated").innerHTML='<span class="dot"></span>Updated <b>'+(s.generated_at_pkt||"")+' PKT</b> · updates every hour';
+  document.getElementById("cards").innerHTML=
+    [["Shows",t.shows],["Episodes",t.total_episodes],["Published",t.published],["Scheduled",t.scheduled],["Plays 30d",t.plays30],["Audience",t.audience],["Hours",Math.round(t.hours||0)]]
+    .map(x=>'<div class="card"><b>'+fmt(x[1])+'</b><span>'+x[0]+'</span></div>').join("");
+  const opsMap={};(d.ops||[]).forEach(o=>{opsMap[o.slug]=o;});
+  shows=(s.shows||[]).slice().sort((a,b)=>(b.plays30||0)-(a.plays30||0));
+  shows.forEach((x,i)=>{x.rank=i+1;x.per_ep=x.published?(x.plays30||0)/x.published:0;enrich(x,opsMap);});
+  const inact=shows.filter(x=>x.cat==="inactive").length;
+  document.getElementById("cards").innerHTML+='<div class="card" style="border-color:#e5484d"><b style="color:#e5484d">'+inact+'</b><span>Inactive shows</span></div>';
+  const ops=(d.ops||[]).filter(o=>o.status==="active").slice().sort((a,b)=>(b.h24-a.h24)||(b.h60-a.h60));
+  document.getElementById("opsCards").innerHTML=[["Agents reporting",ops.filter(x=>x.h24>0).length],["Uploads 60m",ops.reduce((a,x)=>a+x.h60,0)],["Uploads 24h",ops.reduce((a,x)=>a+x.h24,0)]].map(x=>'<div class="card"><b>'+fmt(x[1])+'</b><span>'+x[0]+'</span></div>').join("");
+  opsData=ops; renderOps();
+  render();
+}).catch(()=>{document.getElementById("rows").innerHTML='<tr><td colspan="11">Could not load. Refresh the page.</td></tr>';});
+</script></body></html>
