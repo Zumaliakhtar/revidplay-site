@@ -1,494 +1,3004 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revidplay — Your videos on Spotify, two a day</title>
-<meta name="description" content="You have the videos. None of them are on Spotify. We launch your back catalog and publish two episodes a day. You do nothing.">
-<meta name="theme-color" content="#b6f09c">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=optional" rel="stylesheet">
-<style>
-:root{
-  --bg:#f6f5f4; --ink:#191919; --muted:#5f5e5b; --faint:#9b9a97;
-  --line:#e3e2e0; --panel:#ffffff; --dark:#060a13;
-  --green:#b6f09c; --green-dark:#8fd96f; --green-ink:#2f6b1e;
-  --radius:16px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{overflow-x:hidden;font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-.container{max-width:1200px;margin:0 auto;padding:0 40px}
-a{color:inherit}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevidPlay — Turn old YouTube videos into a Spotify video podcast</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="RevidPlay — Your old YouTube videos can earn on Spotify" />
+  <meta property="og:description" content="We launch and manage your Spotify video show from videos you already made. You record nothing new." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-image.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="og-image.svg" />
+  <meta name="description" content="Your old YouTube videos can earn on Spotify. We set up your show in your own account, publish your uploads as episodes, and manage everything. You record nothing new." />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --bg-soft: #F9F8F7;
+      --bg-surface: #F0EFED;
+      --border: #E6E5E3;
+      --border-strong: #D4D2CE;
+      --text: #2C2C2B;
+      --text-secondary: #625F5A;
+      --text-muted: #78746E;
+      --accent: #1E7E4E;
+      --accent-bright: #1DB954;
+      --accent-soft: #E8F3EC;
+      --accent-border: #C4E2CE;
+      --btn-bg: #1F1F1E;
+      --btn-bg-hover: #333331;
+      --btn-text: #FFFFFF;
+      --yt-red: #D93025;
+      --yt-soft: #FCE9E7;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 12px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.07), 0 12px 32px rgba(0, 0, 0, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --max-w: 1040px;
+    }
 
-/* Header */
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(246,245,244,.95);backdrop-filter:blur(8px);z-index:20}
-.header-in{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.logo{width:34px;height:34px;background:#060a13;border-radius:9px;display:grid;place-items:center;flex:none}
-.logo i{width:21px;height:21px;background:var(--green);border-radius:50%;display:grid;place-items:center;color:#0a1606;font-size:9px;font-style:normal;padding-left:2px}
-nav{display:flex;align-items:center;gap:36px;font-size:15px;font-weight:500}
-nav a{text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:#191919;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 30px;border-radius:999px;transition:background .15s ease}
-.btn:hover{background:#333333}
-.btn-nav{padding:10px 20px;font-size:15px}
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #191919;
+        --bg-soft: #202020;
+        --bg-surface: #2B2B29;
+        --border: rgba(255, 255, 255, 0.14);
+        --border-strong: rgba(255, 255, 255, 0.24);
+        --text: #FFFFFF;
+        --text-secondary: rgba(255, 255, 255, 0.72);
+        --text-muted: rgba(255, 255, 255, 0.56);
+        --accent: #6CD096;
+        --accent-bright: #1DB954;
+        --accent-soft: rgba(114, 188, 143, 0.14);
+        --accent-border: rgba(114, 188, 143, 0.30);
+        --btn-bg: #FFFFFF;
+        --btn-bg-hover: #EAE9E6;
+        --btn-text: #191919;
+        --yt-red: #FF5B4D;
+        --yt-soft: rgba(229, 100, 88, 0.16);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 12px rgba(0, 0, 0, 0.22);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42), 0 16px 40px rgba(0, 0, 0, 0.36);
+      }
+    }
 
-/* Hero */
-.hero{padding:88px 0 0;text-align:center}
-.hero-grid{display:block;max-width:880px;margin:0 auto}
-.hero .lead{margin-left:auto;margin-right:auto}
-.hero-cta{justify-content:center}
-.hero .proof-row{justify-content:center;text-align:left}
-.hero-window{max-width:920px;margin:64px auto 0;position:relative}
-.hero-window::before{content:"";position:absolute;inset:36px 0 -40px;background:radial-gradient(circle at 18% 30%,#b6f09c 0,transparent 55%),radial-gradient(circle at 85% 20%,#ffb59e 0,transparent 50%),radial-gradient(circle at 70% 90%,#a8d8ff 0,transparent 55%);filter:blur(30px);opacity:.75;z-index:0}
-.hero .panel{position:relative;z-index:1;text-align:left;border-radius:16px 16px 0 0;box-shadow:0 24px 70px rgba(0,0,0,.22)}
-.window-bar{display:flex;gap:8px;padding:14px 18px;background:#0d1526;border-radius:16px 16px 0 0;position:relative;z-index:1}
-.window-bar i{width:12px;height:12px;border-radius:50%;background:#3a4356}
-.window-bar i:first-child{background:#ff5f57}.window-bar i:nth-child(2){background:#febc2e}.window-bar i:nth-child(3){background:#28c840}
-.hero .panel{border-radius:0}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;background:#ffffff;border:1px solid var(--line);padding:7px 14px;border-radius:999px;margin-bottom:28px}
-h1{font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-.035em;margin-bottom:24px}
-h1 .dim{color:var(--faint)}
-.lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:48ch;margin-bottom:36px}
-.hero-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.hero-note{font-size:15px;color:var(--muted)}
-.proof-row{display:flex;gap:0;margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
-.proof-row div{padding-right:36px;margin-right:36px;border-right:1px solid var(--line)}
-.proof-row div:last-child{border-right:0;padding-right:0;margin-right:0}
-.proof-row b{font-size:28px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
-.proof-row span{font-size:14px;color:var(--muted)}
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-/* Schedule panel */
-.panel{background:var(--dark);color:#fff;border-radius:var(--radius);padding:36px}
-.panel-label{font-size:12px;font-weight:700;letter-spacing:.14em;color:#8a8f98;text-transform:uppercase;margin-bottom:12px}
-.panel-title{font-size:26px;font-weight:700;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.play{width:52px;height:52px;flex:none;border:1px solid #333;border-radius:50%;display:grid;place-items:center;color:#ffffff;font-size:16px;padding-left:3px}
-.wave{display:flex;align-items:flex-end;gap:3px;height:44px;margin:32px 0 24px}
-.wave i{flex:1;background:#2c2c2c;min-height:4px;border-radius:2px 2px 0 0}
-.wave i.on{background:#ffffff}
-.panel-rows{border-top:1px solid #2c2c2c}
-.panel-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #2c2c2c;font-family:"IBM Plex Mono",monospace;font-size:14px;color:#b9bec7}
-.panel-row:last-child{border-bottom:0;padding-bottom:0}
-.panel-row b{color:#fff;font-weight:500}
-.panel-row .pub{color:#ffffff}
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
-/* Sections */
-section{padding:96px 0;border-top:1px solid var(--line)}
-.section-head{max-width:640px;margin-bottom:56px}
-h2{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
-.section-head p{font-size:18px;color:var(--muted)}
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
 
-/* Calculator */
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}.calc>div:first-child{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:36px}
-.field{margin-bottom:40px}
-.field:last-child{margin-bottom:0}
-.field-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
-.field-head label{font-size:16px;font-weight:600}
-.field-head output{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:500}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:var(--line);outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:grab}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:grab}
-input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:var(--line)}
-input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--green)}
-.calc-result{background:#fff;border:1px solid var(--ink);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column;justify-content:center}
-.calc-big{font-size:44px;line-height:1.12;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
-.calc-result p{font-size:17px;color:var(--muted);margin-bottom:28px}
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.step-no{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--green-ink);font-weight:500;margin-bottom:20px}
-.step h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
-.step p{font-size:16px;color:var(--muted)}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-/* Pricing */
-.pricing{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.price-card{border:1px solid var(--line);border-radius:var(--radius);padding:40px}
-.price-card.featured{border-color:var(--ink)}
-.price-name{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
-.price-amount{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
-.price-amount span{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0}
-.price-desc{font-size:16px;color:var(--muted);margin-bottom:28px}
-.price-card ul{list-style:none}
-.price-card li{font-size:16px;padding:10px 0;border-top:1px solid var(--line);display:flex;gap:12px}
-.price-card li::before{content:"✓";color:var(--green-ink);font-weight:700}
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
 
-/* FAQ */
-.faq{max-width:800px}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:19px;font-weight:600;letter-spacing:-.01em}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:400;color:var(--muted)}
-details[open] summary::after{content:"–";background:var(--ink);color:#fff;border-color:var(--ink)}
-details p{color:var(--muted);font-size:17px;max-width:64ch;padding-bottom:24px}
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
 
-/* Final */
-.final{padding:112px 0;text-align:center;border-top:1px solid var(--line)}
-.final h2{font-size:48px;max-width:18ch;margin:0 auto 20px}
-.final p{font-size:19px;color:var(--muted);max-width:54ch;margin:0 auto 36px}
-.honest{font-size:15px!important;margin-top:40px!important}
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      /* Fully opaque: at 90% the page text ghosted through the sticky
+         header while scrolling and read as overlapping text. */
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
 
-footer{border-top:1px solid var(--line);padding:40px 0}
-.footer-in{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
-footer a{color:var(--green-ink);font-weight:600;text-decoration:none}
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 24px;
+    }
 
-@media(max-width:900px){
-  .container{padding:0 24px}
-  nav a:not(.btn){display:none}
-  .hero{padding:48px 0 64px}
-  .hero-grid{grid-template-columns:1fr;gap:48px}
-  .proof-row div{padding-right:20px;margin-right:20px}
-  .proof-row b{font-size:24px}
-  h1{font-size:42px}
-  .lead{font-size:18px}
-  .hero-cta .btn{width:100%}
-  .panel{padding:28px 24px}
-  section{padding:64px 0}
-  h2{font-size:32px}
-  .section-head{margin-bottom:40px}
-  .calc{grid-template-columns:1fr;gap:48px}
-  .calc-result{padding:32px 24px}
-  .calc-big{font-size:36px}
-  .steps{grid-template-columns:1fr;gap:40px}
-  .pricing{grid-template-columns:1fr}
-  .price-card{padding:32px 24px}
-  .final{padding:80px 0}
-  .final h2{font-size:36px}
-  .final .btn{width:100%}
-}
-.hero-grid{display:block;max-width:880px;margin:0 auto}
-.sticky-bar{display:none}
-@media(max-width:900px){
-  .sticky-bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#191919;border-radius:999px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
-  .sticky-bar a{flex:1;text-align:center;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 8px;border-radius:999px}
-  .sticky-bar .sticky-mail{background:var(--green);color:#0a1606}
-  footer{padding-bottom:96px}
-}
-.proof-row{display:grid;grid-template-columns:1fr 1fr 1fr;max-width:640px;margin-left:auto;margin-right:auto;text-align:left}
-.proof-row div{padding:0 24px;margin:0;border-right:1px solid var(--line)}
-.proof-row div:first-child{padding-left:0}
-.proof-row div:last-child{border-right:0;padding-right:0}
-@media(max-width:900px){
-  .hero{padding:48px 0 0}
-  .eyebrow{margin-bottom:24px;font-size:12px}
-  h1{font-size:44px;line-height:1.06;margin-bottom:20px}
-  .lead{font-size:18px;line-height:1.6;max-width:34ch;margin-bottom:32px}
-  .hero-cta{gap:18px}
-  .proof-row{margin-top:40px;padding-top:24px}
-  .proof-row div{padding:0 16px}
-  .proof-row div:first-child{padding-left:0}
-  .proof-row b{font-size:26px}
-  .proof-row span{font-size:13px;line-height:1.45;display:block;margin-top:4px}
-  .hero-window{margin-top:48px}
-  .panel{padding:28px 24px 24px}
-  .panel-title{font-size:23px}
-}
-.hl{background:linear-gradient(transparent 62%,var(--green) 62%,var(--green) 92%,transparent 92%);padding:0 2px}
-.price-card{cursor:pointer}
-.price-more{margin-top:24px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px}
-.price-more .chev{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;background:#fff}
-.price-card.open .chev{background:var(--ink);color:#fff}
-.price-detail{display:none;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
-.price-card.open .price-detail{display:block}
-.price-detail h4{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.price-detail p{font-size:16px;color:var(--ink);margin-bottom:14px}
-.price-detail p:last-child{margin-bottom:0}
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
 
-.modal{position:fixed;inset:0;background:rgba(20,20,20,.55);display:none;align-items:flex-end;justify-content:center;z-index:100;padding:16px}
-.modal.open{display:flex}
-.modal-box{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:32px}
-.modal-box h3{font-size:28px;letter-spacing:-.02em;margin-bottom:8px}
-.modal-box .sub{color:var(--muted);margin-bottom:24px}
-.field{margin-bottom:18px}
-.field label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
-.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;background:#fff;color:var(--ink)}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green);border-color:transparent}
-.field .hint{font-size:13px;color:var(--muted);margin-top:6px}
-.modal-close{float:right;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:18px;cursor:pointer}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:560px){.form-grid{grid-template-columns:1fr}.modal-box{padding:24px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-</style>
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-soft);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 8px 16px 16px;
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      border-radius: var(--radius-sm);
+    }
+
+    .mobile-nav a:hover {
+      background: var(--bg-soft);
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-bg-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+      border-color: var(--text-muted);
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.2vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 750;
+      color: var(--text);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 2.8vw, 32px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 52ch;
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 44px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy .hero-fit {
+      margin: 20px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 48ch;
+    }
+
+    .hero-fit strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ================= HERO ANIMATION STAGE ================= */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      /* The stage is built in container units (100cqw = the 472px
+         desktop design width), so on phones the devices are built at
+         real smaller widths and text stays crisp — no transform
+         scale() shrinking, which blurs text on Android. */
+      width: min(472px, 100%);
+      margin-inline: auto;
+      container-type: inline-size;
+    }
+
+    .transfer-stage {
+      position: relative;
+      width: 100%;
+      max-width: 100cqw;
+      min-height: 100cqw;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 0.2119cqw solid var(--border);
+      padding: 4.2373cqw 3.8136cqw;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* Subtle technical grid backdrop inside stage */
+    .transfer-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--border-strong) 0.2119cqw, transparent 0.2119cqw);
+      background-size: 4.2373cqw 4.2373cqw;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Left/behind: realistic YouTube phone device, same frame level as
+       the Spotify phone, sitting behind it so the card moves
+       device-to-device. */
+    .phone-frame.yt-phone {
+      position: absolute;
+      left: 2.9661cqw;
+      top: 3.3898cqw;
+      transform: rotate(-1.6deg);
+      /* 97% of the Spotify phone (51.2712cqw) = 49.7331cqw */
+      width: 49.7331cqw;
+      z-index: 2;
+    }
+
+    .phone-screen.yt-screen {
+      background: #FFFFFF;
+      color: #0F0F0F;
+      padding: 1.6949cqw 2.1186cqw 0.8475cqw;
+    }
+
+    .phone-status.yt-status {
+      color: #0F0F0F;
+      padding-bottom: 0.4237cqw;
+    }
+
+    .yt-appbar {
+      display: flex;
+      align-items: center;
+      gap: 1.0593cqw;
+      padding: 0.4237cqw 0.4237cqw 0.8475cqw;
+    }
+
+    .yt-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8475cqw;
+      font-size: 2.7542cqw;
+      font-weight: 750;
+      letter-spacing: -0.045em;
+      color: #0F0F0F;
+    }
+
+    .yt-logo-badge {
+      width: 4.2373cqw;
+      height: 2.9661cqw;
+      border-radius: 0.8475cqw;
+      background: #FF0033;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .yt-appbar-icons {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 2.1186cqw;
+      color: #0F0F0F;
+    }
+
+    .yt-avatar-dot {
+      width: 3.6017cqw;
+      height: 3.6017cqw;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3A4656, #141A22);
+      color: #FFFFFF;
+      font-size: 1.6949cqw;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Player area the copy card sits on. The original video stays in
+       this player the whole time, so when the copy lifts away the
+       YouTube side never looks empty or removed. */
+    .yt-player-slot {
+      position: relative;
+      border-radius: 1.6949cqw;
+      background:
+        radial-gradient(circle at 68% 34%, rgba(232, 174, 114, 0.30), transparent 52%),
+        linear-gradient(160deg, #25272B 0%, #101214 100%);
+      height: 13.1356cqw;
+      margin-bottom: 1.2712cqw;
+      overflow: hidden;
+    }
+
+    /* The original upload, always visible underneath the travelling copy */
+    .yt-original {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 68% 34%, rgba(232, 174, 114, 0.34), transparent 52%),
+        radial-gradient(circle at 32% 55%, rgba(62, 76, 94, 0.45), transparent 58%),
+        linear-gradient(160deg, #25272B 0%, #141619 100%);
+    }
+
+    .yt-original::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0cqw,
+        rgba(255, 255, 255, 0.03) 0.4237cqw,
+        transparent 0.4237cqw,
+        transparent 1.9068cqw
+      );
+    }
+
+    .yt-original-play {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%, -50%);
+      width: 5.0847cqw;
+      height: 5.0847cqw;
+      border-radius: 50%;
+      background: rgba(18, 18, 18, 0.62);
+      border: 0.2119cqw solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yt-original-duration {
+      position: absolute;
+      right: 1.0593cqw;
+      bottom: 1.4831cqw;
+      font-size: 1.9068cqw;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      background: rgba(0, 0, 0, 0.78);
+      padding: 0.2119cqw 0.8475cqw;
+      border-radius: 0.6356cqw;
+    }
+
+    .yt-original-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0.6356cqw;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .yt-original-bar span {
+      display: block;
+      height: 100%;
+      width: 68%;
+      background: var(--yt-red);
+    }
+
+    .yt-slot-hint {
+      position: absolute;
+      left: 1.2712cqw;
+      bottom: 1.4831cqw;
+      z-index: 2;
+      font-size: 2.0127cqw;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(0, 0, 0, 0.55);
+      padding: 0.4237cqw 1.4831cqw;
+      border-radius: 211.6525cqw;
+      text-align: center;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .yt-watch-title {
+      font-size: 2.3305cqw;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0 0.4237cqw 0.8475cqw;
+    }
+
+    .yt-channel-row {
+      display: flex;
+      align-items: center;
+      gap: 1.4831cqw;
+      padding: 0 0.4237cqw;
+      margin-bottom: 1.0593cqw;
+    }
+
+    .yt-channel-avatar {
+      width: 5.0847cqw;
+      height: 5.0847cqw;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3A4656, #141A22);
+      color: #FFFFFF;
+      font-size: 2.1186cqw;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .yt-channel-name {
+      font-size: 2.2246cqw;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+
+    .yt-channel-subs {
+      font-size: 1.9068cqw;
+      color: #606060;
+      line-height: 1.2;
+    }
+
+    .yt-subscribe {
+      margin-left: auto;
+      background: #0F0F0F;
+      color: #FFFFFF;
+      font-size: 2.0127cqw;
+      font-weight: 650;
+      padding: 1.0593cqw 2.1186cqw;
+      border-radius: 211.6525cqw;
+      flex-shrink: 0;
+    }
+
+    .yt-actions {
+      display: flex;
+      gap: 1.2712cqw;
+      padding: 0 0.4237cqw;
+      margin-bottom: 1.2712cqw;
+      overflow: hidden;
+    }
+
+    .yt-action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8475cqw;
+      background: #F2F2F2;
+      color: #0F0F0F;
+      font-size: 2.0127cqw;
+      font-weight: 600;
+      padding: 0.8475cqw 1.9068cqw;
+      border-radius: 211.6525cqw;
+      white-space: nowrap;
+    }
+
+    .yt-upnext-label {
+      font-size: 2.1186cqw;
+      font-weight: 700;
+      padding: 0 0.4237cqw;
+      margin-bottom: 0.8475cqw;
+    }
+
+    .yt-upnext-row {
+      display: flex;
+      align-items: center;
+      gap: 1.6949cqw;
+      padding: 0 0.4237cqw;
+      margin-bottom: 1.0593cqw;
+    }
+
+    .yt-mini-thumb {
+      width: 10.5932cqw;
+      height: 5.7203cqw;
+      border-radius: 1.2712cqw;
+      background: linear-gradient(135deg, #2B323C, #161A20);
+      position: relative;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .yt-mini-thumb.alt {
+      background: linear-gradient(135deg, #3A2F28, #1C1714);
+    }
+
+    .yt-mini-thumb::after {
+      content: attr(data-dur);
+      position: absolute;
+      right: 0.6356cqw;
+      bottom: 0.4237cqw;
+      font-size: 1.589cqw;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 0 0.6356cqw;
+      border-radius: 0.4237cqw;
+    }
+
+    .yt-upnext-meta {
+      min-width: 0;
+      font-size: 1.9068cqw;
+      line-height: 1.3;
+      color: #606060;
+    }
+
+    .yt-upnext-title {
+      font-size: 2.1186cqw;
+      font-weight: 650;
+      color: #0F0F0F;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-bottomnav {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      border-top: 0.2119cqw solid #E5E5E5;
+      padding-top: 0.8475cqw;
+      margin-top: 0.4237cqw;
+      color: #0F0F0F;
+    }
+
+    .yt-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4237cqw;
+      font-size: 1.589cqw;
+      font-weight: 550;
+      min-width: 6.3559cqw;
+    }
+
+    .yt-nav-plus {
+      width: 4.2373cqw;
+      height: 4.2373cqw;
+      border: 0.339cqw solid #0F0F0F;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.9661cqw;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .phone-homebar.yt-homebar {
+      background: rgba(0, 0, 0, 0.32);
+      margin-top: 0.8475cqw;
+    }
+
+    /* Realistic YouTube Video Card that glides into Spotify */
+    .moving-card {
+      position: absolute;
+      left: 8.0508cqw;
+      top: 16.5254cqw;
+      width: 39.8305cqw;
+      background: var(--bg);
+      border: 0.2119cqw solid var(--border-strong);
+      border-radius: 1.6949cqw;
+      padding: 1.4831cqw;
+      box-shadow: var(--shadow-md);
+      z-index: 6;
+      will-change: transform, opacity, width, border-color;
+      transition:
+        transform 950ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 320ms ease,
+        border-color 320ms ease,
+        box-shadow 320ms ease;
+    }
+
+    .moving-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 1.0593cqw;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 68% 34%, rgba(232, 174, 114, 0.34), transparent 52%),
+        radial-gradient(circle at 32% 55%, rgba(62, 76, 94, 0.45), transparent 58%),
+        linear-gradient(160deg, #25272B 0%, #141619 100%);
+      margin-bottom: 1.2712cqw;
+    }
+
+    /* Subtle studio acoustic slat lines & mic silhouette inside real video frame */
+    .moving-thumb-slats {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0cqw,
+        rgba(255, 255, 255, 0.03) 0.4237cqw,
+        transparent 0.4237cqw,
+        transparent 1.9068cqw
+      );
+    }
+
+    .moving-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .studio-frame-ring {
+      width: 6.3559cqw;
+      height: 6.3559cqw;
+      border-radius: 50%;
+      background: rgba(18, 18, 18, 0.62);
+      border: 0.2119cqw solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(0.8475cqw);
+    }
+
+    .moving-duration {
+      position: absolute;
+      right: 1.0593cqw;
+      bottom: 1.2712cqw;
+      font-size: 1.9068cqw;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      background: rgba(0, 0, 0, 0.78);
+      padding: 0.2119cqw 0.8475cqw;
+      border-radius: 0.6356cqw;
+    }
+
+    .moving-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0.6356cqw;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .moving-bar-fill {
+      height: 100%;
+      width: 68%;
+      background: var(--yt-red);
+      transition: background-color 400ms ease, width 500ms ease;
+    }
+
+    .moving-title {
+      font-size: 2.3305cqw;
+      font-weight: 650;
+      line-height: 1.28;
+      color: var(--text);
+      margin-bottom: 0.6356cqw;
+    }
+
+    .moving-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2712cqw;
+      font-size: 2.0127cqw;
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .moving-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8475cqw;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 2.0127cqw;
+      font-weight: 650;
+      padding: 0.4237cqw 1.2712cqw;
+      border-radius: 211.6525cqw;
+      background: var(--yt-soft);
+      color: var(--yt-red);
+      transition: background-color 350ms ease, color 350ms ease;
+    }
+
+    /* Phase transitions driven by data-phase on .transfer-stage */
+    .transfer-stage[data-phase="0"] .moving-card {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    .transfer-stage[data-phase="1"] .moving-card {
+      transform: translate3d(27.9661cqw, 17.3729cqw, 0) scale(0.95);
+      opacity: 1;
+      border-color: var(--accent-bright);
+      box-shadow: 0 2.5424cqw 6.3559cqw rgba(29, 185, 84, 0.22), 0 0.8475cqw 2.5424cqw rgba(0, 0, 0, 0.14);
+    }
+
+    .transfer-stage[data-phase="1"] .moving-bar-fill {
+      width: 100%;
+      background: var(--accent-bright);
+    }
+
+    .transfer-stage[data-phase="1"] .moving-pill {
+      background: rgba(29, 185, 84, 0.16);
+      color: var(--accent);
+    }
+
+    .transfer-stage[data-phase="2"] .moving-card {
+      transform: translate3d(40.2542cqw, 23.3051cqw, 0) scale(0.84);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Loop reset frame: visually identical to phase 0 (first frame = last
+       frame, so the loop restarts with no jump). The card is invisible at
+       the end of phase 2, so it teleports back to the tray (transform is
+       not transitioned here) and only fades in; the new episode, bar and
+       pill crossfade back to their phase-0 state at the same time. */
+    .transfer-stage[data-phase="3"] .moving-card {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      transition: opacity 600ms ease 150ms;
+    }
+
+    /* Right: Realistic iPhone with Spotify Dashboard */
+    .phone-frame {
+      position: relative;
+      z-index: 3;
+      width: 51.2712cqw;
+      background: #141414;
+      border-radius: 7.2034cqw;
+      padding: 1.6949cqw;
+      border: 0.4237cqw solid #353533;
+      box-shadow:
+        0 3.8136cqw 8.4746cqw rgba(0, 0, 0, 0.22),
+        0 0.4237cqw 1.2712cqw rgba(0, 0, 0, 0.14),
+        inset 0 0 0 0.2119cqw rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      background: #121212;
+      color: #FFFFFF;
+      border-radius: 5.5085cqw;
+      overflow: hidden;
+      padding: 2.1186cqw 2.5424cqw 2.1186cqw;
+      font-size: 2.3305cqw;
+      position: relative;
+    }
+
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.8475cqw 1.6949cqw;
+      font-size: 2.1186cqw;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      position: relative;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 13.5593cqw;
+      height: 3.3898cqw;
+      border-radius: 211.6525cqw;
+      background: #000000;
+    }
+
+    .status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8475cqw;
+    }
+
+    .sp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.1186cqw;
+      padding-top: 0.4237cqw;
+    }
+
+    .sp-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2712cqw;
+      font-size: 2.3305cqw;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .sp-account-pill {
+      font-size: 1.9068cqw;
+      font-weight: 600;
+      color: #A7F3C0;
+      background: rgba(29, 185, 84, 0.16);
+      border: 0.2119cqw solid rgba(29, 185, 84, 0.34);
+      padding: 0.4237cqw 1.2712cqw;
+      border-radius: 211.6525cqw;
+    }
+
+    .sp-show-card {
+      background: #1C1C1C;
+      border: 0.2119cqw solid rgba(255, 255, 255, 0.08);
+      border-radius: 2.1186cqw;
+      padding: 1.9068cqw 2.1186cqw;
+      margin-bottom: 2.1186cqw;
+    }
+
+    .sp-show-top {
+      display: flex;
+      align-items: center;
+      gap: 1.6949cqw;
+      margin-bottom: 1.6949cqw;
+    }
+
+    .sp-show-art {
+      width: 7.2034cqw;
+      height: 7.2034cqw;
+      border-radius: 1.2712cqw;
+      background: linear-gradient(135deg, #27343D 0%, #16211B 100%);
+      border: 0.2119cqw solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sp-show-title {
+      font-size: 2.4364cqw;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .sp-show-sub {
+      font-size: 2.0127cqw;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .sp-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2712cqw;
+    }
+
+    .sp-stat {
+      background: #141414;
+      border-radius: 1.4831cqw;
+      padding: 1.0593cqw 1.4831cqw;
+    }
+
+    .sp-stat-label {
+      font-size: 1.8008cqw;
+      color: rgba(255, 255, 255, 0.56);
+      margin-bottom: 0.2119cqw;
+    }
+
+    .sp-stat-val {
+      font-size: 2.4364cqw;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 0.8475cqw;
+    }
+
+    .sp-stat-val .dot-green {
+      width: 1.2712cqw;
+      height: 1.2712cqw;
+      border-radius: 50%;
+      background: #1DB954;
+      display: inline-block;
+    }
+
+    .sp-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 2.0127cqw;
+      font-weight: 650;
+      color: rgba(255, 255, 255, 0.64);
+      margin-bottom: 1.2712cqw;
+      padding: 0 0.4237cqw;
+    }
+
+    .sp-episodes {
+      position: relative;
+      height: 33.4746cqw;
+      overflow: hidden;
+    }
+
+    .sp-ep {
+      display: flex;
+      align-items: center;
+      gap: 1.6949cqw;
+      padding: 1.4831cqw;
+      border-radius: 1.6949cqw;
+      background: #1A1A1A;
+      border: 0.2119cqw solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 1.2712cqw;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease, border-color 350ms ease, background-color 350ms ease;
+    }
+
+    .sp-ep-new {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      opacity: 0;
+      transform: translateY(-2.9661cqw) scale(0.96);
+      background: rgba(29, 185, 84, 0.14);
+      border-color: rgba(29, 185, 84, 0.45);
+      pointer-events: none;
+    }
+
+    .transfer-stage[data-phase="2"] .sp-ep-new {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .sp-ep-existing {
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .transfer-stage[data-phase="2"] .sp-ep-existing {
+      transform: translateY(12.2881cqw);
+    }
+
+    .sp-ep-thumb {
+      width: 8.8983cqw;
+      height: 7.6271cqw;
+      border-radius: 1.0593cqw;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 68% 34%, rgba(232, 174, 114, 0.36), transparent 55%),
+        linear-gradient(155deg, #2B2D32 0%, #16181C 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sp-ep-thumb.alt1 {
+      background: linear-gradient(135deg, #2A3441 0%, #171D26 100%);
+    }
+
+    .sp-ep-thumb.alt2 {
+      background: linear-gradient(135deg, #342D28 0%, #1A1715 100%);
+    }
+
+    .sp-ep-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sp-ep-title {
+      font-size: 2.2246cqw;
+      font-weight: 650;
+      color: #FFFFFF;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 0.6356cqw;
+    }
+
+    .sp-ep-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.0593cqw;
+      font-size: 1.9068cqw;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .sp-live-tag {
+      color: #1DB954;
+      font-weight: 700;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 0.3178cqw;
+      height: 1.9068cqw;
+    }
+
+    .eq-bars span {
+      width: 0.4237cqw;
+      background: #1DB954;
+      border-radius: 0.2119cqw;
+      animation: eqPulse 900ms ease-in-out infinite alternate;
+    }
+
+    .eq-bars span:nth-child(1) { height: 0.8475cqw; animation-delay: 0ms; }
+    .eq-bars span:nth-child(2) { height: 1.9068cqw; animation-delay: 220ms; }
+    .eq-bars span:nth-child(3) { height: 1.2712cqw; animation-delay: 440ms; }
+
+    @keyframes eqPulse {
+      from { transform: scaleY(0.45); }
+      to { transform: scaleY(1); }
+    }
+
+    .phone-homebar {
+      width: 16.9492cqw;
+      height: 0.8475cqw;
+      border-radius: 211.6525cqw;
+      background: rgba(255, 255, 255, 0.3);
+      margin: 1.6949cqw auto 0;
+    }
+
+    /* Small honest label under the dashboard phone */
+    .example-note {
+      position: absolute;
+      right: 3.8136cqw;
+      bottom: 2.1186cqw;
+      z-index: 4;
+      font-size: 2.3305cqw;
+      line-height: 1.3;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Interactive Step Indicator below Phone Stage.
+       Three single-line labels on a transparent track — no grey
+       block grabbing attention; only the active step carries a
+       soft green fill, inactive labels stay muted. */
+    .stage-steps {
+      display: grid;
+      grid-template-columns: 0.88fr 0.92fr 1.2fr;
+      gap: 4px;
+      width: 100%;
+      max-width: 472px;
+      margin-top: 6px;
+      padding: 0;
+      box-sizing: border-box;
+      background: transparent;
+      border: 0;
+    }
+
+    .stage-step-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      width: 100%;
+      height: 40px;
+      margin: 0;
+      padding: 0 6px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1;
+      white-space: nowrap;
+      font-weight: 500;
+      text-align: center;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .stage-step-label {
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    /* One green blink when the animation arrives at step 3. */
+    @keyframes stage-step-blink {
+      0% {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        box-shadow: 0 0 0 0 rgba(31, 157, 85, 0);
+      }
+      35% {
+        background: #1f9d55;
+        border-color: #1f9d55;
+        color: #ffffff;
+        box-shadow: inset 0 0 0 2px rgba(31, 157, 85, 0.45);
+      }
+      100% {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+        box-shadow: 0 0 0 0 rgba(31, 157, 85, 0);
+      }
+    }
+
+    .stage-step-btn.blink-once {
+      animation: stage-step-blink 900ms ease 1;
+    }
+
+    .stage-step-btn[aria-pressed="true"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+
+
+    @media (prefers-reduced-motion: reduce) {
+      .moving-card,
+      .sp-ep,
+      .sp-ep-existing,
+      .moving-bar-fill,
+      .moving-pill {
+        transition: none !important;
+      }
+      .eq-bars span,
+      .stage-step-btn.blink-once {
+        animation: none !important;
+      }
+    }
+
+    /* ================= HOW IT WORKS ================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* ================= FREE AUDIT ================= */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .audit-form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-field {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-optional {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+
+    .views-fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 22px;
+    }
+
+    .views-fieldset legend {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      padding: 0;
+    }
+
+    .views-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .view-option {
+      position: relative;
+    }
+
+    .view-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .view-option label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .view-option input:checked + label {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .view-option input:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .form-error {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--yt-soft);
+      color: var(--yt-red);
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    .form-success h3 {
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .form-success p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .audit-deliverables {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .audit-deliverables h3 {
+      margin-bottom: 14px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .audit-note {
+      margin: 20px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* ================= PRICING ================= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .plan-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-card.is-featured {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plan-card {
+      position: relative;
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 24px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--btn-text);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 16px;
+      font-weight: 650;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .plan-sub {
+      min-height: 39px;
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .plan-price {
+      font-size: 32px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .plan-period {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .plan-list svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--accent);
+    }
+
+    .plan-card .btn {
+      width: 100%;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .trust-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .trust-item svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    /* ================= FAQ ================= */
+    .faq-list {
+      max-width: 740px;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 54px;
+      padding: 14px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 180ms ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--text);
+    }
+
+    .faq-answer {
+      margin: 0;
+      padding: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 64ch;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 44px 0 28px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(130px, .7fr) minmax(150px, .8fr);
+      gap: 28px 48px;
+    }
+    .footer-brand {
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .footer-brand span { color: var(--accent); }
+    .footer-about { max-width: 42ch; margin: 0 0 14px; }
+    .footer-contact {
+      display: inline-block;
+      font-weight: 650;
+      color: var(--text);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .footer-contact:hover, .footer-links a:hover { color: var(--accent); }
+    .footer-cta {
+      display: inline-block;
+      margin-left: 18px;
+      font-weight: 650;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .footer-heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 2px 0 10px;
+    }
+    .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; }
+    .footer-legal {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 14px;
+    }
+    .footer-legal details { scroll-margin-top: 90px; }
+    .footer-legal summary {
+      cursor: pointer;
+      width: fit-content;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .footer-legal p { max-width: 78ch; margin: 8px 0 0; font-size: 13px; }
+    .footer-bottom {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .footer-bottom p { margin: 0; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .steps-grid,
+      .pricing-grid,
+      .audit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Badge protrudes 12px above its card (see mobile note). */
+      .pricing-grid {
+        gap: 28px;
+      }
+
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= MOBILE =================
+       Phone order (Jawad): animation/devices first, then the headline
+       block + CTA below it, all inside the first viewport. The devices
+       are built at real smaller widths via container units (cqw), not
+       transform scale(), so text stays crisp on Android. Animation,
+       device sizes (YouTube 3% smaller) and loop stay as built.
+       Rest of the page gets breathing space: larger line-height, calmer
+       section padding, full-width tap targets. */
+    @media (max-width: 640px) {
+
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .header-inner {
+        height: 58px;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      section[id] {
+        scroll-margin-top: 74px;
+      }
+
+      .section-head {
+        margin-bottom: 26px;
+      }
+
+      h2 {
+        font-size: 26px;
+        line-height: 1.22;
+        margin-bottom: 12px;
+      }
+
+      .section-sub {
+        font-size: 15.5px;
+        line-height: 1.55;
+      }
+
+      .btn {
+        min-height: 52px;
+        font-size: 15.5px;
+        padding: 0 20px;
+      }
+
+      /* --- Hero: animation first, text block below --- */
+      .hero {
+        padding: 14px 0 40px;
+        overflow-x: clip;
+      }
+
+      .hero-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .stage-wrap {
+        order: -1;
+        width: 100%;
+        gap: 10px;
+      }
+
+      .transfer-stage {
+        width: 100%;
+        max-width: none;
+        /* 448px at the 472px design width, in real container units */
+        min-height: 94.9153cqw;
+      }
+
+      .stage-steps {
+        width: 100%;
+        /* Clear space between the stage surface and the step labels. */
+        margin-top: 8px;
+      }
+
+      .stage-step-btn {
+        height: 40px;
+        padding: 0 2px;
+        font-size: 13px;
+        letter-spacing: -0.01em;
+      }
+
+      .hero-copy .eyebrow {
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+
+      h1 {
+        font-size: 31px;
+        line-height: 1.13;
+        margin-bottom: 10px;
+      }
+
+      .lead {
+        font-size: 15.5px;
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+
+      .hero-copy .btn {
+        width: 100%;
+      }
+
+      .hero-copy .hero-fit {
+        margin-top: 18px;
+        padding-top: 14px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* --- Calm cards / form / pricing / FAQ --- */
+      .steps-grid,
+      .pricing-grid,
+      .audit-grid {
+        gap: 16px;
+      }
+
+      .audit-form-card,
+      .audit-deliverables,
+      .plan-card,
+      .step-card {
+        padding: 22px;
+      }
+
+      .step-card p {
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .form-field {
+        margin-bottom: 20px;
+      }
+
+      .form-label,
+      .views-fieldset legend {
+        font-size: 15px;
+        margin-bottom: 9px;
+      }
+
+      .form-input {
+        min-height: 52px;
+        padding: 12px 14px;
+        font-size: 16px;
+      }
+
+      .views-options {
+        gap: 9px;
+      }
+
+      .view-option label {
+        min-height: 48px;
+        padding: 0 15px;
+        font-size: 14.5px;
+      }
+
+      .audit-form-card .btn {
+        width: 100%;
+      }
+
+      .check-list {
+        gap: 16px;
+      }
+
+      .check-list li {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .audit-note {
+        line-height: 1.55;
+      }
+
+      .plan-list {
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .plan-list li {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .trust-strip {
+        padding: 22px;
+        gap: 16px;
+      }
+
+      .trust-item {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .faq-item summary {
+        min-height: 56px;
+        padding: 16px 0;
+        font-size: 15.5px;
+        line-height: 1.4;
+      }
+
+      .faq-answer {
+        padding-bottom: 20px;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .site-footer { padding: 36px 0 26px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 24px; }
+      .footer-main { grid-column: 1 / -1; }
+      .footer-contact, .footer-cta { display: block; width: fit-content; margin: 8px 0 0; }
+      .footer-legal { margin-top: 28px; }
+
+      /* "Most chosen" badge protrudes 12px above its card; with the
+         16px grid gap only 4px separated it from the card above.
+         28px gap leaves a clear 16px. */
+      .pricing-grid {
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      h1 {
+        font-size: 29px;
+      }
+
+      .lead {
+        font-size: 15px;
+      }
+    }
+
+    /* Small Android (360px wide, ~740px tall): animation + headline +
+       CTA must still fit the first viewport without scrolling. */
+    @media (max-width: 365px) {
+      .hero {
+        padding-top: 12px;
+      }
+
+      .hero-grid {
+        gap: 14px;
+      }
+
+      .stage-step-btn {
+        font-size: 12.5px;
+        padding: 0 1px;
+      }
+
+      h1 {
+        font-size: 27.5px;
+        margin-bottom: 8px;
+      }
+
+      .lead {
+        font-size: 14.5px;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="container header-in">
-    <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i>▶</i></span><span>Revid<span style="color:var(--green-ink)">play</span></span></a>
-    <nav aria-label="Page">
-      <a href="#calculator">Your videos</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing — $299</a>
-      <a href="mailto:jawad@revidplay.studio">jawad@revidplay.studio</a>
-      <a class="btn btn-nav" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Free audit</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="RevidPlay home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 2.75L13 8L3.5 13.25V2.75Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span>RevidPlay</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#free-audit">Free audit</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+        aria-label="Open menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#free-audit">Free audit</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main id="top">
-  <div class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">For YouTubers with old videos</div>
-        <h1>A Smaller Channel Get Paid on Spotify. <span style="color:var(--green-ink)">Imagine yours.</span></h1>
-        <p class="lead">We launch your videos on Spotify and publish two episodes every day, morning and evening. You record nothing new and manage nothing.</p>
-        <div class="hero-cta">
-          <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
-          <a href="#pricing" style="font-weight:600;text-decoration:underline;text-underline-offset:4px">See pricing: $299 launch</a>
+  <main id="top">
+    <!-- 1. TOP PART -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">YouTube uploads → Spotify video podcast</span>
+          <h1>Your old YouTube videos can earn on Spotify.</h1>
+          <p class="lead">
+            We take the long videos already sitting on your channel, launch your video podcast inside your own Spotify account, and manage it every month. You record nothing new.
+          </p>
+          <a href="#free-audit" class="btn btn-primary">
+            Check my videos — free
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <p class="hero-fit">
+            <strong>Built for big channels with long videos</strong> — business, finance, interviews, health, history, or true crime that people can also just listen to. Not for small channels or short-video channels.
+          </p>
         </div>
-        <div class="proof-row">
-          <div><b>20</b><span>episodes at launch</span></div>
-          <div><b>2/day</b><span>morning + evening</span></div>
-          <div><b>0</b><span>new videos needed</span></div>
-        </div>
-      </div>
-      <div class="hero-window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="panel" aria-label="Example publishing schedule">
-        <div class="panel-label">Now publishing</div>
-        <div class="panel-title"><span>Episode 43 — Tuesday, 6:00 AM</span><span class="play" aria-hidden="true">▶</span></div>
-        <div class="wave" id="wave" aria-hidden="true"></div>
-        <div class="panel-rows">
-          <div class="panel-row"><span><b>EP 41</b> · Mon 06:00</span><span class="pub">PUBLISHED</span></div>
-          <div class="panel-row"><span><b>EP 42</b> · Mon 18:00</span><span class="pub">PUBLISHED</span></div>
-          <div class="panel-row"><span><b>EP 44</b> · Tue 18:00</span><span>SCHEDULED</span></div>
-        </div>
-      </div></div>
-    </div>
-  </div>
 
+        <!-- REALISTIC PHONE ANIMATION -->
+        <div class="stage-wrap" aria-label="Animation showing a copy of an old YouTube video going to the Spotify phone and becoming a live episode, while the original stays on YouTube">
+          <div class="transfer-stage" id="transferStage" data-phase="0">
+            <!-- Behind: realistic YouTube phone device (same frame level
+                 as the Spotify phone) so the card moves device-to-device -->
+            <div class="phone-frame yt-phone" aria-hidden="true">
+              <div class="phone-screen yt-screen">
+                <div class="phone-status yt-status">
+                  <span>9:41</span>
+                  <span class="dynamic-island"></span>
+                  <span class="status-icons">
+                      <svg width="12" height="9" viewBox="0 0 12 9" fill="none"><rect x="0" y="5" width="2" height="4" rx="0.5" fill="currentColor" /><rect x="3.2" y="3.5" width="2" height="5.5" rx="0.5" fill="currentColor" /><rect x="6.4" y="1.8" width="2" height="7.2" rx="0.5" fill="currentColor" /><rect x="9.6" y="0" width="2" height="9" rx="0.5" fill="currentColor" /></svg>
+                      <svg width="16" height="9" viewBox="0 0 16 9" fill="none"><rect x="0.5" y="0.5" width="13" height="8" rx="2" stroke="currentColor" stroke-opacity="0.7" /><rect x="2" y="2" width="10" height="5" rx="1" fill="currentColor" /><rect x="14.5" y="2.8" width="1.2" height="3.4" rx="0.6" fill="currentColor" fill-opacity="0.7" /></svg>
+                    </span>
+                </div>
 
-  <section id="why">
-    <div class="container">
-      <div class="section-head" style="max-width:800px">
-        <h2>Why Spotify?</h2>
-        <p style="font-size:20px;line-height:1.75;color:var(--ink)">On YouTube, your video gets views for a few days, then it stops earning. On Spotify, people play your videos for hours while driving, working, cooking or sleeping. More watch time means more money. That is why Spotify can pay up to $50 RPM, meaning $50 for every 1,000 plays, while the same video on YouTube may earn far less. In one example, a creator's old videos went from $627 to $10,658 a month on Spotify, without making a single new video. Most YouTubers in your niche are still not there. Smaller channels are taking that money first. A year from now, you will either have a second income from these same videos, or another year of watching smaller channels take it. Your videos are already made. They should be earning on both platforms, not one.</p>
-        <p style="font-size:14px;color:var(--muted);margin-top:20px">RPM depends on your niche, country and how long people listen. Earnings are never guaranteed.</p>
-      </div>
-    </div>
-  </section>
-  <section id="calculator">
-    <div class="container">
-      <div class="section-head">
-        <h2>See what your old videos are worth.</h2>
-        <p>Move the two sliders. This is your own arithmetic, not a promise: how many hours you already made, and how long they can publish on Spotify.</p>
-      </div>
-      <div class="calc">
-        <div>
-          <div class="field">
-            <div class="field-head"><label for="videos">Long videos on your channel</label><output id="videos-out">200</output></div>
-            <input type="range" id="videos" min="20" max="600" step="10" value="200">
+                <div class="yt-appbar">
+                  <span class="yt-logo">
+                    <span class="yt-logo-badge">
+                      <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M2 1.2L6.8 4L2 6.8V1.2Z" fill="#FFFFFF" /></svg>
+                    </span>
+                    YouTube
+                  </span>
+                  <span class="yt-appbar-icons">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" /><path d="M15.5 10.5L21 7v10l-5.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15L6 16Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M10 21a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.9" /><path d="M16 16L21 21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" /></svg>
+                    <span class="yt-avatar-dot">Y</span>
+                  </span>
+                </div>
+
+                <div class="yt-player-slot">
+                  <!-- Original video: stays on YouTube, only a copy travels -->
+                  <div class="yt-original">
+                    <span class="yt-original-play">
+                      <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+                        <path d="M2.5 1.7L8.2 5L2.5 8.3V1.7Z" fill="#FFFFFF" />
+                      </svg>
+                    </span>
+                    <span class="yt-original-duration">48:12</span>
+                    <span class="yt-original-bar"><span></span></span>
+                  </div>
+                  <span class="yt-slot-hint" id="ytSlotHint">Old upload selected</span>
+                </div>
+
+                <p class="yt-watch-title">Why Most Founders Quit Before Year 3</p>
+
+                <div class="yt-channel-row">
+                  <span class="yt-channel-avatar">Y</span>
+                  <span>
+                    <span class="yt-channel-name">Your Channel</span><br />
+                    <span class="yt-channel-subs">1.24M subscribers</span>
+                  </span>
+                  <span class="yt-subscribe">Subscribe</span>
+                </div>
+
+                <div class="yt-actions">
+                  <span class="yt-action-chip">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M7 21V10M7 10l4.2-7.2c1.6 0 2.8 1.2 2.8 2.8L13.4 9H20a1.5 1.5 0 0 1 1.5 1.8l-1.2 7A2 2 0 0 1 18.3 19H9a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+                    18K
+                  </span>
+                  <span class="yt-action-chip">Share</span>
+                  <span class="yt-action-chip">Save</span>
+                  <span class="yt-action-chip">Clip</span>
+                </div>
+
+                <div class="yt-upnext-label">Up next</div>
+                <div class="yt-upnext-row">
+                  <div class="yt-mini-thumb" data-dur="51:04"></div>
+                  <div class="yt-upnext-meta">
+                    <div class="yt-upnext-title">How We Scaled Past 1M</div>
+                    <div>Your Channel · 298K views · 3 yr ago</div>
+                  </div>
+                </div>
+                <div class="yt-upnext-row">
+                  <div class="yt-mini-thumb alt" data-dur="41:20"></div>
+                  <div class="yt-upnext-meta">
+                    <div class="yt-upnext-title">How to Read a Balance Sheet Fast</div>
+                    <div>Your Channel · 187K views · 2 yr ago</div>
+                  </div>
+                </div>
+
+                <div class="yt-bottomnav">
+                  <span class="yt-nav-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7v9a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H5.5A1.5 1.5 0 0 1 4 20v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg>
+                    Home
+                  </span>
+                  <span class="yt-nav-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="3" stroke="currentColor" stroke-width="1.7" /><path d="M10.5 9.5l4.5 2.5-4.5 2.5v-5Z" fill="currentColor" /></svg>
+                    Shorts
+                  </span>
+                  <span class="yt-nav-item"><span class="yt-nav-plus">+</span></span>
+                  <span class="yt-nav-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.7" /><path d="M7 7l2.5-3M12 7l2.5-3M17 7l2.5-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                    Subs
+                  </span>
+                  <span class="yt-nav-item">
+                    <span class="yt-avatar-dot">Y</span>
+                    You
+                  </span>
+                </div>
+
+                <div class="phone-homebar yt-homebar"></div>
+              </div>
+            </div>
+
+            <!-- Gliding Video Card -->
+            <div class="moving-card" aria-hidden="true">
+              <div class="moving-thumb">
+                <div class="moving-thumb-slats"></div>
+                <div class="moving-thumb-overlay">
+                  <span class="studio-frame-ring">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                      <path d="M2.5 1.7L8.2 5L2.5 8.3V1.7Z" fill="#FFFFFF" />
+                    </svg>
+                  </span>
+                </div>
+                <span class="moving-duration">48:12</span>
+                <div class="moving-bar"><div class="moving-bar-fill"></div></div>
+              </div>
+              <div class="moving-title">Why Most Founders Quit Before Year 3</div>
+              <div class="moving-meta">
+                <span>412K views · 2 yr ago</span>
+                <span class="moving-pill" id="movingPill">YouTube</span>
+              </div>
+            </div>
+
+            <!-- Right: Realistic Phone displaying Spotify Dashboard -->
+            <div class="phone-frame" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="phone-status">
+                  <span>9:41</span>
+                  <span class="dynamic-island"></span>
+                  <span class="status-icons">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                      <rect x="0" y="5" width="2" height="4" rx="0.5" fill="currentColor" />
+                      <rect x="3.2" y="3.5" width="2" height="5.5" rx="0.5" fill="currentColor" />
+                      <rect x="6.4" y="1.8" width="2" height="7.2" rx="0.5" fill="currentColor" />
+                      <rect x="9.6" y="0" width="2" height="9" rx="0.5" fill="currentColor" />
+                    </svg>
+                    <svg width="16" height="9" viewBox="0 0 16 9" fill="none">
+                      <rect x="0.5" y="0.5" width="13" height="8" rx="2" stroke="currentColor" stroke-opacity="0.7" />
+                      <rect x="2" y="2" width="10" height="5" rx="1" fill="currentColor" />
+                      <rect x="14.5" y="2.8" width="1.2" height="3.4" rx="0.6" fill="currentColor" fill-opacity="0.7" />
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="sp-topbar">
+                  <span class="sp-brand">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="8" r="7.5" fill="#1DB954" />
+                      <path d="M4.5 6.4C6.9 5.7 9.7 5.9 11.8 7.1" stroke="#121212" stroke-width="1.35" stroke-linecap="round" />
+                      <path d="M5.1 8.8C7.1 8.2 9.3 8.4 11.0 9.4" stroke="#121212" stroke-width="1.2" stroke-linecap="round" />
+                      <path d="M5.8 11.0C7.3 10.6 9.0 10.7 10.3 11.4" stroke="#121212" stroke-width="1.1" stroke-linecap="round" />
+                    </svg>
+                    <span>Spotify Dashboard</span>
+                  </span>
+                  <span class="sp-account-pill">Your account</span>
+                </div>
+
+                <div class="sp-show-card">
+                  <div class="sp-show-top">
+                    <div class="sp-show-art">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <rect x="6" y="2" width="4" height="7" rx="2" fill="#1DB954" />
+                        <path d="M3.5 7.5C3.5 9.98 5.52 12 8 12C10.48 12 12.5 9.98 12.5 7.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+                        <path d="M8 12V14.2" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="sp-show-title">Your Channel Show</div>
+                      <div class="sp-show-sub">Video Podcast · Direct payouts</div>
+                    </div>
+                  </div>
+                  <div class="sp-stats">
+                    <div class="sp-stat">
+                      <div class="sp-stat-label">Published</div>
+                      <div class="sp-stat-val"><span id="epCount">19</span> episodes</div>
+                    </div>
+                    <div class="sp-stat">
+                      <div class="sp-stat-label">Status</div>
+                      <div class="sp-stat-val"><span class="dot-green"></span> Live</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sp-list-head">
+                  <span>Episodes</span>
+                  <span>Video · Audio</span>
+                </div>
+
+                <div class="sp-episodes">
+                  <!-- Newly published episode from YouTube -->
+                  <div class="sp-ep sp-ep-new">
+                    <div class="sp-ep-thumb">
+                      <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                        <path d="M2.5 1.7L8.2 5L2.5 8.3V1.7Z" fill="#1DB954" />
+                      </svg>
+                    </div>
+                    <div class="sp-ep-body">
+                      <div class="sp-ep-title">Why Most Founders Quit Before Year 3</div>
+                      <div class="sp-ep-meta">
+                        <span class="sp-live-tag">Published</span>
+                        <span>· 48 min · Video</span>
+                        <span class="eq-bars"><span></span><span></span><span></span></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Existing episodes that shift down smoothly -->
+                  <div class="sp-ep-existing">
+                    <div class="sp-ep">
+                      <div class="sp-ep-thumb alt1">
+                        <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+                          <path d="M2.5 1.7L8.2 5L2.5 8.3V1.7Z" fill="#FFFFFF" fill-opacity="0.85" />
+                        </svg>
+                      </div>
+                      <div class="sp-ep-body">
+                        <div class="sp-ep-title">How to Read a Balance Sheet Fast</div>
+                        <div class="sp-ep-meta">
+                          <span class="sp-live-tag">Live</span>
+                          <span>· 41 min · Video</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="sp-ep">
+                      <div class="sp-ep-thumb alt2">
+                        <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+                          <path d="M2.5 1.7L8.2 5L2.5 8.3V1.7Z" fill="#FFFFFF" fill-opacity="0.85" />
+                        </svg>
+                      </div>
+                      <div class="sp-ep-body">
+                        <div class="sp-ep-title">The Real History of Index Funds</div>
+                        <div class="sp-ep-meta">
+                          <span class="sp-live-tag">Live</span>
+                          <span>· 52 min · Video</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="phone-homebar"></div>
+              </div>
+            </div>
+            <span class="example-note">Example show — not a client.</span>
           </div>
-          <div class="field">
-            <div class="field-head"><label for="minutes">Average length, minutes</label><output id="minutes-out">30</output></div>
-            <input type="range" id="minutes" min="10" max="120" step="5" value="30">
+
+          <!-- Interactive step controls -->
+          <div class="stage-steps" role="group" aria-label="Preview each step of copying a YouTube video to Spotify">
+            <button type="button" class="stage-step-btn" data-set-phase="0" aria-pressed="true" aria-label="Step 1: Old video on YouTube">
+              <span class="stage-step-label" aria-hidden="true">1. Old video</span>
+            </button>
+            <button type="button" class="stage-step-btn" data-set-phase="1" aria-pressed="false" aria-label="Step 2: Uploading">
+              <span class="stage-step-label" aria-hidden="true">2. Uploading</span>
+            </button>
+            <button type="button" class="stage-step-btn" data-set-phase="2" aria-pressed="false" aria-label="Step 3: Live on Spotify">
+              <span class="stage-step-label" aria-hidden="true">3. <span class="step-live-word">Live </span><span class="step-on-word">on</span> Spotify</span>
+            </button>
           </div>
         </div>
-        <div class="calc-result" aria-live="polite">
-          <div class="calc-big" id="calc-big">100 days of episodes.</div>
-          <p id="calc-detail">200 videos is about 100 hours of listening. At two episodes a day, your videos publish for 100 days without you making a single new video.</p>
-          <a class="btn" id="calc-cta" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Audit my channel free</a>
+      </div>
+    </section>
+
+    <!-- 2. HOW IT WORKS -->
+    <section id="how-it-works" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How it works</span>
+          <h2>Three simple steps. You only approve.</h2>
+          <p class="section-sub">We handle the setup, publishing, and monthly management inside your own Spotify account.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>We check your old videos — free</h3>
+            <p>Send your channel link. We check which old videos can earn on Spotify and send back a clear answer with the first 20 episodes we would publish. If your channel is not ready, we honestly say so.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>We launch your Spotify show</h3>
+            <p>In the first 45 days, we set up the show in your own Spotify account and publish the first 20 episodes. You only approve.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>We manage it, you earn</h3>
+            <p>Old videos keep publishing, new uploads follow, and you get one simple report every month. Spotify pays you directly.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="how">
-    <div class="container">
-      <div class="section-head">
-        <h2>What we actually do.</h2>
-        <p>Not advice. Not a course. The uploading, ordering and scheduling itself, done for you.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="step-no">01</div><h3>We check your videos</h3><p>We count the videos people can simply listen to, skip the ones that need eyes, and send you a short audit with your own numbers. Free.</p></div>
-        <div class="step"><div class="step-no">02</div><h3>We launch the show</h3><p>Cover, description, category and episode order. The first 20 episodes are scheduled before you pay the second half.</p></div>
-        <div class="step"><div class="step-no">03</div><h3>The chain runs</h3><p>Two episodes a day, 6:00 AM and 6:00 PM, kept unbroken. One clear report by email every month.</p></div>
-      </div>
-    </div>
-  </section>
+    <!-- 3. FREE AUDIT -->
+    <section id="free-audit">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Free audit</span>
+          <h2>See which of your old videos are ready for Spotify</h2>
+          <p class="section-sub">Send your channel link. No call needed first, and no charge.</p>
+        </div>
 
-  <section id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <h2>Simple pricing.</h2>
-        <p>One price to launch. One optional price if you want us to keep managing it. Nothing hidden.</p>
+        <div class="audit-grid">
+          <div class="audit-form-card">
+            <form id="auditForm" novalidate action="https://formsubmit.co/b3678185837c0f19b20b8401d8f46b8a" method="POST" target="audit-frame">
+              <input type="hidden" name="_subject" value="Free audit request" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="plan" id="planInput" value="" />
+              <div class="form-field">
+                <label class="form-label" for="email">Email address</label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="you@channel.com"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="channel">YouTube channel link</label>
+                <input
+                  class="form-input"
+                  type="url"
+                  id="channel"
+                  name="channel"
+                  placeholder="https://youtube.com/@yourchannel"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="contact">Additional contact <span class="form-optional">(optional — WhatsApp or Instagram)</span></label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="contact"
+                  name="contact"
+                  autocomplete="tel"
+                  placeholder="@handle or phone number"
+                />
+              </div>
+
+              <fieldset class="views-fieldset">
+                <legend>Average monthly views</legend>
+                <div class="views-options">
+                  <div class="view-option">
+                    <input type="radio" id="views-under-100k" name="monthlyViews" value="Under 100K" required />
+                    <label for="views-under-100k">Under 100K</label>
+                  </div>
+                  <div class="view-option">
+                    <input type="radio" id="views-100k-500k" name="monthlyViews" value="100K–500K" />
+                    <label for="views-100k-500k">100K–500K</label>
+                  </div>
+                  <div class="view-option">
+                    <input type="radio" id="views-500k-1m" name="monthlyViews" value="500K–1M" />
+                    <label for="views-500k-1m">500K–1M</label>
+                  </div>
+                  <div class="view-option">
+                    <input type="radio" id="views-1m-5m" name="monthlyViews" value="1M–5M" />
+                    <label for="views-1m-5m">1M–5M</label>
+                  </div>
+                  <div class="view-option">
+                    <input type="radio" id="views-5m-plus" name="monthlyViews" value="5M+" />
+                    <label for="views-5m-plus">5M+</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <p class="form-error" id="formError" role="alert"></p>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Get My Free Spotify Audit
+              </button>
+            </form>
+            <iframe name="audit-frame" title="Audit request" style="display:none"></iframe>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <h3>Audit request received</h3>
+              <p id="successSummary">We will check your uploads and reply with your first 20 episodes list in 2–3 days.</p>
+              <button type="button" class="btn btn-secondary" id="resetFormBtn">Send another channel</button>
+            </div>
+          </div>
+
+          <aside class="audit-deliverables" aria-label="What you get back from the free audit">
+            <h3>What you get back</h3>
+            <ul class="check-list">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span><strong>How many of your videos are ready to publish</strong> on Spotify as video episodes.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span><strong>The first 20 episodes list</strong> we would publish first from your old uploads.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span><strong>A clear, honest answer in 2–3 days</strong> — including telling you straight if your channel is not ready yet.</span>
+              </li>
+            </ul>
+            <p class="audit-note">
+              We are a new service and we keep things direct: no hype, no promised earnings, and no obligation to start.
+            </p>
+          </aside>
+        </div>
       </div>
-      <div class="pricing">
-        <div class="price-card featured">
-          <div class="price-name">1 · Launch your show</div>
-          <div class="price-amount">$299</div>
-          <p class="price-desc"><b>Pay once.</b> Half to start, half when your show is live.</p>
-          <ul>
-            <li>Cover, description and category setup</li>
-            <li>First 20 episodes scheduled</li>
-            <li>Daily chain started, 2 episodes a day</li>
+    </section>
+
+    <!-- 4. PRICING -->
+    <section id="pricing" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Pricing</span>
+          <h2>First 45 days to launch your show</h2>
+          <p class="section-sub">Every plan starts with the free audit. After the first 45 days, your monthly price is quoted in your free audit before anything starts.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <h3 class="plan-name">Rising Creator</h3>
+            <p class="plan-sub">For channels around 300K–700K subscribers</p>
+            <div class="plan-price-row">
+              <span class="plan-price">$497</span>
+              <span class="plan-period">first 45 days</span>
+            </div>
+            <ul class="plan-list">
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Spotify video show built inside your own account</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>First 20 old videos published as episodes</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Simple approval before anything goes live</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>End-of-launch summary report</span>
+              </li>
+            </ul>
+            <a href="#free-audit" class="btn btn-secondary" data-plan="Rising Creator">Start with free audit</a>
+          </article>
+
+          <article class="plan-card is-featured">
+            <span class="plan-badge">Most chosen</span>
+            <h3 class="plan-name">Established Creator</h3>
+            <p class="plan-sub">For channels around 700K–2M subscribers</p>
+            <div class="plan-price-row">
+              <span class="plan-price">$997</span>
+              <span class="plan-period">first 45 days</span>
+            </div>
+            <ul class="plan-list">
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Everything in Rising Creator</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>First 30 old videos published in 45 days</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>New YouTube uploads published as they go out</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Clean episode descriptions and show setup polish</span>
+              </li>
+            </ul>
+            <a href="#free-audit" class="btn btn-primary" data-plan="Established Creator">Start with free audit</a>
+          </article>
+
+          <article class="plan-card">
+            <h3 class="plan-name">Headliner</h3>
+            <p class="plan-sub">For channels with 2M+ subscribers</p>
+            <div class="plan-price-row">
+              <span class="plan-price">$1,997+</span>
+              <span class="plan-period">first 45 days</span>
+            </div>
+            <ul class="plan-list">
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Everything in Established Creator</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>40+ of your old videos published in 45 days</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Custom schedule for multiple channels or shows</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Direct priority support for your team</span>
+              </li>
+            </ul>
+            <a href="#free-audit" class="btn btn-secondary" data-plan="Headliner">Start with free audit</a>
+          </article>
+        </div>
+
+        <div class="trust-strip" aria-label="Ownership and billing terms">
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8L13.5 4V7.8C13.5 11.1 11.2 13.7 8 14.6C4.8 13.7 2.5 11.1 2.5 7.8V4L8 1.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+            <span><strong>Your account, your money.</strong> Spotify pays you directly — we never touch your payouts.</span>
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" /><path d="M5.5 7V5C5.5 3.6 6.6 2.5 8 2.5C9.4 2.5 10.5 3.6 10.5 5V7" stroke="currentColor" stroke-width="1.5" /></svg>
+            <span><strong>We never ask for your password.</strong> You grant team access you can remove anytime.</span>
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.2L6.5 11.2L12.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span><strong>Cancel anytime and keep your show.</strong> Every episode and listener stays yours.</span>
+          </div>
+          <div class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" /><path d="M8 5V8.2L10 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+            <span><strong>Ongoing monthly price quoted up front.</strong> After the first 45 days, your monthly rate is quoted in the free audit before anything starts.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Will my videos be removed from YouTube?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="faq-answer">No. Your videos stay exactly where they are. We publish copies on Spotify.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do I need to record anything new?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="faq-answer">No — we use the videos already on your channel.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Whose account is the show on?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="faq-answer">Yours. We work inside your own Spotify account with access you can remove anytime. We never ask for your password.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Who gets paid?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="faq-answer">You. Spotify pays you directly into your account.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How much will I earn?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="faq-answer">Nobody can promise an amount. It depends on your videos and your audience. The free audit gives you an honest answer for your channel before you pay anything.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What if my channel is not ready?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="faq-answer">We tell you honestly in the free audit, and you pay nothing.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What happens if I cancel?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="faq-answer">You keep your show, your episodes and your audience. Nothing is taken away.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How much of my time does this take?</span>
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="faq-answer">Approving the episode list by email. We do the rest.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-main">
+          <div class="footer-brand">Revid<span>Play</span></div>
+          <p class="footer-about">Done-for-you Spotify video podcasts for long-form YouTube channels. Your videos stay on YouTube; copies are published on Spotify.</p>
+          <a class="footer-contact" href="mailto:jawad@revidplay.studio">jawad@revidplay.studio</a>
+          <a class="footer-cta" href="#free-audit">Get my launch plan →</a>
+        </div>
+        <nav aria-label="Footer">
+          <div class="footer-heading">Explore</div>
+          <ul class="footer-links">
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#free-audit">Free audit</a></li>
           </ul>
-          <div class="price-more"><span>Tap to see what to expect</span><span class="chev">+</span></div>
-          <div class="price-detail">
-            <h4>What happens after you say yes</h4>
-            <p>We audit your channel first and tell you honestly how many videos can work on Spotify. Then we set up your show: cover, title, description and category, in your name. You stay the owner.</p>
-            <p>Your first 20 episodes are uploaded and scheduled, two a day, morning and evening. You check everything before paying the second half.</p>
-            <p><b>Expected:</b> your show live on Spotify with a running daily chain, without recording anything new and without giving us your password.</p>
-          </div>
-        </div>
-        <div class="price-card">
-          <div class="price-name">2 · We manage it for you</div>
-          <div class="price-amount">$249<span>/month</span></div>
-          <p class="price-desc"><b>Optional.</b> Only if you want us to keep uploading every month. Cancel anytime.</p>
-          <ul>
-            <li>New episodes handled for you</li>
-            <li>Schedule kept unbroken</li>
-            <li>Monthly report by email</li>
+        </nav>
+        <nav aria-label="Legal">
+          <div class="footer-heading">Legal</div>
+          <ul class="footer-links">
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#terms">Terms</a></li>
           </ul>
-          <div class="price-more"><span>Tap to see what to expect</span><span class="chev">+</span></div>
-          <div class="price-detail">
-            <h4>What happens every month</h4>
-            <p>We keep uploading your videos as episodes and keep the chain unbroken, two a day. New uploads from your channel are added as they come.</p>
-            <p>Once a month you get a simple email report: episodes published, plays, and what is scheduled next. No calls, no dashboard to learn.</p>
-            <p><b>Expected:</b> your Spotify keeps growing while you only focus on YouTube. Stop any month, the show and episodes stay yours.</p>
-          </div>
-        </div>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <details id="privacy">
+          <summary>Privacy</summary>
+          <p>When you request a free audit, we use the details you send — such as your name, email, channel link and optional contact handle — only to review your channel and reply to you. We do not sell your information. Email <a href="mailto:jawad@revidplay.studio">jawad@revidplay.studio</a> to ask us to delete your audit request details.</p>
+        </details>
+        <details id="terms">
+          <summary>Terms</summary>
+          <p>RevidPlay helps launch and manage a Spotify video podcast using videos you already published. You keep ownership of your channel, content, Spotify account and revenue. Pricing and scope are confirmed in writing before paid work begins. Spotify eligibility, discovery and earnings depend on Spotify and your audience, so results are never promised.</p>
+        </details>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 RevidPlay. All rights reserved.</p>
+        <p>RevidPlay is not affiliated with, endorsed by, or sponsored by Spotify or YouTube. Spotify and YouTube names belong to their respective owners.</p>
+        <p>Earnings are never promised and results vary by channel, audience, country and listening. Any show shown on this page is an example, not a client.</p>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <section id="faq">
-    <div class="container">
-      <div class="section-head"><h2>Straight answers.</h2></div>
-      <div class="faq">
-        <details open><summary>Do you need my password?</summary><p>No. Ownership always stays with you, and we never ask for your password.</p></details>
-        <details><summary>Will this hurt my YouTube income?</summary><p>Spotify is a separate platform with its own audience. The same videos simply play again there, for people who listen in the car, at work, or before sleep.</p></details>
-        <details><summary>Do we need a call?</summary><p>No. The audit, the launch and the monthly report all happen by email.</p></details>
-        <details><summary>What if my videos need watching, not listening?</summary><p>Then the audit will say so, honestly, and cost you nothing. Story, history, true crime, lessons and commentary travel best.</p></details>
-      </div>
-    </div>
-  </section>
+  <script>
+    (function () {
+      // Mobile menu toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileNav = document.getElementById('mobileNav');
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        });
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Open menu');
+          });
+        });
+      }
 
-  <div class="final">
-    <div class="container">
-      <h2>Your old videos are finished on YouTube. They are not finished.</h2>
-      <p>Send your channel link. We reply with a short audit: how many episodes you have, how long the chain runs, and what we would launch first.</p>
-      <a class="btn" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Get my free audit</a>
-      <div style="margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;max-width:560px;margin-left:auto;margin-right:auto">
-      <div style="font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:10px">Email us directly</div>
-      <a href="mailto:jawad@revidplay.studio" style="font-size:24px;font-weight:800;letter-spacing:-.02em;text-decoration:none">jawad@revidplay.studio</a>
-      <div style="margin-top:16px"><button id="copy-mail" type="button" style="font:inherit;font-weight:600;background:#f0f0ee;border:1px solid var(--line);border-radius:999px;padding:9px 20px;cursor:pointer">Copy email</button></div>
-    </div>
-    <p class="honest">Spotify income is never guaranteed. The Partner Program needs 2,000 consumed hours and 1,000 audience in 30 days. We build the catalog and the chain that gives you a real chance to get there.</p>
-    </div>
-  </div>
-</main>
+      // Footer Privacy / Terms: open the linked panel.
+      function openLegalPanel() {
+        if (location.hash === '#privacy' || location.hash === '#terms') {
+          var panel = document.querySelector(location.hash);
+          if (panel) panel.open = true;
+        }
+      }
+      window.addEventListener('hashchange', openLegalPanel);
+      openLegalPanel();
 
-<footer>
-  <div class="container footer-in">
-    <a class="brand" href="#top" style="font-size:18px"><span class="logo" aria-hidden="true"><i>▶</i></span><span>Revid<span style="color:var(--green-ink)">play</span></span></a>
-    <span>Done for you, by email. You stay the owner.</span>
-    <a href="mailto:jawad@revidplay.studio">jawad@revidplay.studio</a>
-  </div>
-</footer>
+      // Hero YouTube -> Spotify Phone Transfer Animation
+      const stage = document.getElementById('transferStage');
+      const epCount = document.getElementById('epCount');
+      const movingPill = document.getElementById('movingPill');
+      const ytSlotHint = document.getElementById('ytSlotHint');
+      const stepBtns = document.querySelectorAll('[data-set-phase]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<script>
-(function(){
-  var wave=document.getElementById('wave');
-  var heights=[35,60,45,85,55,100,70,40,65,30,55,80,45,60,35,50,75,42,68,38,58,90,48,62,34,52,78,44,66,36];
-  heights.forEach(function(h,i){
-    var bar=document.createElement('i');
-    bar.style.height=h+'%';
-    if(i<12)bar.className='on';
-    wave.appendChild(bar);
-  });
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var bars=wave.children, lit=12;
-  setInterval(function(){
-    if(lit<bars.length){bars[lit].className='on';lit++;}
-    else{for(var i=12;i<bars.length;i++)bars[i].className='';lit=12;}
-  },900);
-})();
-(function(){
-  var videos=document.getElementById('videos'),minutes=document.getElementById('minutes');
-  var vOut=document.getElementById('videos-out'),mOut=document.getElementById('minutes-out');
-  var big=document.getElementById('calc-big'),detail=document.getElementById('calc-detail'),cta=document.getElementById('calc-cta');
-  function paint(el){var pct=(el.value-el.min)/(el.max-el.min)*100;el.style.background='linear-gradient(to right,var(--green) '+pct+'%,var(--line) '+pct+'%)';}
-  function update(){
-    var v=+videos.value,m=+minutes.value;
-    var hours=Math.round(v*m/60),days=Math.round(v/2);
-    vOut.textContent=v;mOut.textContent=m;
-    big.textContent=days+' days of episodes.';
-    detail.textContent=v+' videos is about '+hours+' hours of listening. At two episodes a day, your videos publish for '+days+' days without you making a single new video.';
-    cta.href='mailto:jawad@revidplay.studio?subject='+encodeURIComponent('Free Spotify audit')+'&body='+encodeURIComponent('Hi Jawad,\n\nPlease audit my channel: \n\nI have about '+v+' long videos, averaging '+m+' minutes.\n\nThanks');
-  }
-  videos.addEventListener('input',function(){paint(videos);update();});
-  minutes.addEventListener('input',function(){paint(minutes);update();});
-  paint(videos);paint(minutes);update();
-})();
-</script>
-<div class="sticky-bar">
-  <a href="#pricing">Pricing $299</a>
-  <a class="sticky-mail" href="mailto:jawad@revidplay.studio?subject=Free%20Spotify%20audit&amp;body=Hi%20Jawad%2C%0A%0APlease%20audit%20my%20channel%3A%20%0A%0AThanks">Email: free audit</a>
-</div>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-var modal=document.getElementById('audit-modal');
-function openAudit(e){if(e)e.preventDefault();modal.classList.add('open');document.getElementById('f-name').focus();}
-function closeAudit(){modal.classList.remove('open');}
-document.querySelectorAll('a[href^="mailto:jawad@revidplay.studio"]').forEach(function(a){
-  if(a.textContent.trim().toLowerCase().indexOf('audit')>-1||a.classList.contains('btn')||a.classList.contains('sticky-mail'))a.addEventListener('click',openAudit);
-});
-document.getElementById('audit-close').addEventListener('click',closeAudit);
-modal.addEventListener('click',function(e){if(e.target===modal)closeAudit();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAudit();});
-var auditSent=false;
-document.querySelector('iframe[name="audit-frame"]').addEventListener('load',function(){
-  if(!auditSent)return;
-  document.querySelector('.modal-box').innerHTML='<button class="modal-close" onclick="document.getElementById(\'audit-modal\').classList.remove(\'open\')" aria-label="Close">×</button><h3>Request received.</h3><p class="sub">Thank you. We will email your free audit soon. No calls.</p>';
-});
-document.getElementById('audit-form').addEventListener('submit',function(){
-  auditSent=true;
-  var btn=document.querySelector('#audit-form button[type=submit]');btn.disabled=true;btn.textContent='Sending...';
-  setTimeout(function(){
-    if(document.querySelector('.modal-box h3')&&document.querySelector('.modal-box h3').textContent.indexOf('received')===-1){
-      document.querySelector('.modal-box').innerHTML='<button class="modal-close" onclick="document.getElementById(\'audit-modal\').classList.remove(\'open\')" aria-label="Close">×</button><h3>Request received.</h3><p class="sub">Thank you. We will email your free audit soon. No calls.</p>';
-    }
-  },6000);
-});
-document.querySelectorAll('.price-card').forEach(function(card){
-  card.addEventListener('click',function(){
-    var open=card.classList.toggle('open');
-    card.querySelector('.chev').textContent=open?'–':'+';
-    card.querySelector('.price-more span').textContent=open?'Tap to close':'Tap to see what to expect';
-  });
-});
-document.getElementById('copy-mail').addEventListener('click',function(){
-  var b=this;
-  navigator.clipboard.writeText('jawad@revidplay.studio').then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy email';},2000);});
-});
-});
-</script>
+      let currentPhase = 0;
+      let timerId = null;
 
-<div class="modal" id="audit-modal" role="dialog" aria-modal="true" aria-labelledby="audit-title">
-  <div class="modal-box">
-    <button class="modal-close" id="audit-close" aria-label="Close">×</button>
-    <h3 id="audit-title">Get my free audit</h3>
-    <p class="sub">Tell us about your channel. We reply by email with your own numbers. No calls.</p>
-    <form id="audit-form" action="https://formsubmit.co/b3678185837c0f19b20b8401d8f46b8a" method="POST" target="audit-frame"><input type="hidden" name="_subject" value="Free audit request"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
-      <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name" placeholder="Your name"></div>
-      <div class="field"><label for="f-email">Contact email *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><div class="hint">We send your audit here.</div></div>
-      <div class="field"><label for="f-channel">YouTube channel link *</label><input id="f-channel" name="channel" type="url" required placeholder="https://youtube.com/@yourchannel"></div>
-      <div class="form-grid">
-        <div class="field"><label for="f-subs">Subscribers</label><input id="f-subs" name="subscribers" placeholder="e.g. 85,000"></div>
-        <div class="field"><label for="f-videos">Long videos on channel</label><input id="f-videos" name="long_videos" type="number" min="0" placeholder="e.g. 200"></div>
-      </div>
-      <div class="form-grid">
-        <div class="field"><label for="f-length">Average video length</label><select id="f-length" name="average_length"><option value="">Select</option><option>10–20 minutes</option><option>20–40 minutes</option><option>40–60 minutes</option><option>Over 1 hour</option></select></div>
-        <div class="field"><label for="f-country">Your country</label><input id="f-country" name="country" placeholder="e.g. United States"></div>
-      </div>
-      <div class="field"><label for="f-note">Anything we should know?</label><textarea id="f-note" name="note" rows="3" placeholder="Optional"></textarea></div>
-      <button class="btn" type="submit" style="width:100%">Send my free audit request</button>
-      <p class="hint" style="margin-top:14px;text-align:center">We reply to your email with your audit. No calls, no spam.</p>
-    </form><iframe name="audit-frame" style="display:none"></iframe>
-  </div>
-</div>
+      function applyPhase(phase) {
+        currentPhase = phase;
+        if (!stage) return;
+        stage.setAttribute('data-phase', String(phase));
+
+        // Phase 3 is the loop reset frame: same labels as phase 0, so the
+        // last frame of the cycle is identical to the first frame.
+        const labelPhase = phase === 3 ? 0 : phase;
+        if (epCount) {
+          epCount.textContent = phase === 2 ? '20' : '19';
+        }
+        if (movingPill) {
+          movingPill.textContent = labelPhase === 0 ? 'YouTube' : 'Copy to Spotify';
+        }
+        if (ytSlotHint) {
+          ytSlotHint.textContent = labelPhase === 0 ? 'Old upload selected' : 'Stays on YouTube too';
+        }
+
+        stepBtns.forEach(function (btn) {
+          const p = Number(btn.getAttribute('data-set-phase'));
+          btn.setAttribute('aria-pressed', String(p === labelPhase));
+          // Step 3 arrival: one green blink, once per cycle.
+          if (p === 2) {
+            btn.classList.remove('blink-once');
+            if (phase === 2 && !reducedMotion) {
+              void btn.offsetWidth;
+              btn.classList.add('blink-once');
+            }
+          }
+        });
+      }
+
+      function scheduleNext() {
+        if (reducedMotion) return;
+        clearTimeout(timerId);
+        // 0 hold, 1 publishing, 2 live, 3 crossfade back to the phase-0
+        // frame; phase 3 -> 0 then changes nothing on screen.
+        const delays = [1800, 1500, 2400, 1100];
+        timerId = setTimeout(function () {
+          applyPhase((currentPhase + 1) % 4);
+          scheduleNext();
+        }, delays[currentPhase]);
+      }
+
+      // Pause the loop while the tab is hidden so it never jumps on return.
+      document.addEventListener('visibilitychange', function () {
+        if (reducedMotion) return;
+        if (document.hidden) {
+          clearTimeout(timerId);
+        } else {
+          scheduleNext();
+        }
+      });
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const p = Number(btn.getAttribute('data-set-phase'));
+          applyPhase(p);
+          if (!reducedMotion) {
+            scheduleNext();
+          }
+        });
+      });
+
+      if (reducedMotion) {
+        applyPhase(2);
+      } else {
+        applyPhase(0);
+        scheduleNext();
+      }
+
+      // Pricing buttons remember the chosen plan in the audit form,
+      // so the email shows which plan the creator picked.
+      const planInput = document.getElementById('planInput');
+      document.querySelectorAll('[data-plan]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (planInput) planInput.value = link.getAttribute('data-plan');
+        });
+      });
+
+      // Free Audit Form Validation & Confirmation
+      const form = document.getElementById('auditForm');
+      const formError = document.getElementById('formError');
+      const formSuccess = document.getElementById('formSuccess');
+      const successSummary = document.getElementById('successSummary');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const email = document.getElementById('email').value.trim();
+          const channel = document.getElementById('channel').value.trim();
+          const viewsChecked = form.querySelector('input[name="monthlyViews"]:checked');
+
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            formError.textContent = 'Please enter a valid email address.';
+            formError.classList.add('is-visible');
+            document.getElementById('email').focus();
+            return;
+          }
+
+          if (!channel || channel.length < 4) {
+            formError.textContent = 'Please enter your YouTube channel link.';
+            formError.classList.add('is-visible');
+            document.getElementById('channel').focus();
+            return;
+          }
+
+          if (!viewsChecked) {
+            formError.textContent = 'Please select your average monthly views.';
+            formError.classList.add('is-visible');
+            return;
+          }
+
+          formError.classList.remove('is-visible');
+          form.submit();
+          form.style.display = 'none';
+          successSummary.textContent =
+            'We got your request for ' + channel + ' (' + viewsChecked.value + ' monthly views). We will check your old videos and reply to ' + email + ' within 2–3 days with your first 20 episodes list.';
+          formSuccess.classList.add('is-visible');
+        });
+      }
+
+      if (resetFormBtn && form) {
+        resetFormBtn.addEventListener('click', function () {
+          form.reset();
+          form.style.display = '';
+          formSuccess.classList.remove('is-visible');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
